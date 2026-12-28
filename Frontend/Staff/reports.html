@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wavefront &amp; Villacruz | Staff Reports</title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="reports.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+<body data-page="reports">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-title="Reports" data-sub="Live reservation and payment reporting for both resorts."></header>
+        <main class="content report-content">
+            <section class="report-controls card">
+                <div class="date-fields">
+                    <label>From <input type="date" id="fromDate"></label>
+                    <label>To <input type="date" id="toDate"></label>
+                    <label>Resort
+                        <select id="resortFilter">
+                            <option value="all">Both resorts</option>
+                            <option value="wavefront">Wavefront Beach Resort</option>
+                            <option value="villa_cruz">Villa Cruz Nature's Resort</option>
+                        </select>
+                    </label>
+                    <button type="button" class="btn solid" id="applyFilters">Apply</button>
+                </div>
+                <div class="report-submit">
+                    <select id="reportType" aria-label="Report type">
+                        <option>Operations Summary</option>
+                        <option>Revenue Report</option>
+                        <option>Reservations Report</option>
+                        <option>Payments Report</option>
+                        <option>Rooms &amp; Cottages Report</option>
+                    </select>
+                    <button type="button" class="btn solid" id="submitReport">Submit to Admin</button>
+                    <button type="button" class="btn ghost" id="exportReport">Export CSV</button>
+                </div>
+            </section>
+
+            <section class="stats" id="stats" aria-live="polite"></section>
+
+            <section class="g2 report-main-grid">
+                <div class="card">
+                    <div class="rh"><h3>Verified Payments by Day</h3><span class="report-period" id="periodLabel"></span></div>
+                    <div class="chart" id="chart"><div class="tip"></div></div>
+                </div>
+                <div class="card">
+                    <h3>Collected Revenue by Source</h3>
+                    <div class="ov big"><div class="donut" id="donut"></div><ul class="leg" id="legend"></ul></div>
+                    <div class="tot"><span>Verified payments</span><b id="revenueTotal">₱ 0.00</b></div>
+                </div>
+            </section>
+
+            <section class="g3 report-detail-grid">
+                <div class="card table-card">
+                    <div class="rh"><h3>Top Rooms &amp; Cottages</h3><a href="rooms.html">Inventory</a></div>
+                    <div class="table-scroll"><table class="mini"><thead><tr><th>Unit</th><th>Type</th><th>Nights</th><th>Booked</th></tr></thead><tbody id="top"></tbody></table></div>
+                </div>
+                <div class="card table-card">
+                    <div class="rh"><h3>Reservation Sources</h3><a href="bookings.html">Reservations</a></div>
+                    <div class="table-scroll"><table class="mini"><thead><tr><th>Source</th><th>Bookings</th><th>Share</th></tr></thead><tbody id="src"></tbody></table></div>
+                </div>
+                <div class="card table-card">
+                    <div class="rh"><h3>Recent Transactions</h3><a href="payments.html">Payments</a></div>
+                    <div class="table-scroll"><table class="mini"><thead><tr><th>Reference</th><th>Guest</th><th>Amount</th><th>Status</th></tr></thead><tbody id="tx"></tbody></table></div>
+                </div>
+            </section>
+
+            <section class="card submitted-card">
+                <div class="rh"><div><h3>My Submitted Reports</h3><small>Reports sent to the administrator for review.</small></div><button type="button" class="btn ghost" id="refreshSubmissions">Refresh</button></div>
+                <div class="table-scroll"><table class="mini submissions-table"><thead><tr><th>Report</th><th>Period</th><th>Resort</th><th>Submitted</th><th>Status</th><th>Admin note</th></tr></thead><tbody id="submissions"></tbody></table></div>
+            </section>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="reports.js"></script>
+</body>
+</html>

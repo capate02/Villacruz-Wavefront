@@ -1,0 +1,2 @@
+function villaToast(message) { const t = document.getElementById('toast'); t.textContent = message; t.classList.add('show'); clearTimeout(window.villaToastTimer); window.villaToastTimer = setTimeout(() => t.classList.remove('show'), 2600) }
+document.querySelectorAll('.tabs .tab').forEach(t => t.addEventListener('click', () => { document.querySelectorAll('.tabs .tab').forEach(x => x.classList.remove('active')); t.classList.add('active') }));

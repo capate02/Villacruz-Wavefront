@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wavefront &amp; Villacruz | Admin Reports</title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css"><link rel="stylesheet" href="reports.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+<body data-page="reports">
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1><span>Staff Reports</span><small>Review reports submitted by resort staff</small></h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div></div>
+            <div class="profile"><div class="avatar">AD</div><div><b>Administrator</b><small>Administrator</small></div>⌄</div>
+        </header>
+        <main class="content admin-report-content">
+            <div class="admin-report-heading"><div><h2>Submitted Reports</h2><p>Report snapshots are calculated from reservations, walk-ins, and verified payments.</p></div><button type="button" class="btn ghost" id="refreshReports">↻ Refresh</button></div>
+            <section class="stats" id="stats"></section>
+            <section class="card">
+                <div class="admin-report-filters">
+                    <label>Search <input id="searchReports" type="search" placeholder="Report, staff member or resort"></label>
+                    <label>Status <select id="statusFilter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="reviewed">Reviewed</option><option value="approved">Approved</option><option value="returned">Returned</option></select></label>
+                </div>
+                <div class="table-wrap"><table class="admin-submissions"><thead><tr><th>Report</th><th>Date range</th><th>Resort</th><th>Submitted by</th><th>Submitted</th><th>Revenue</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+                <div class="table-foot"><small id="showing"></small><div class="pager" id="pager"></div></div>
+            </section>
+            <p class="notice">Admin review updates are saved to the backend and shown to the submitting staff member.</p>
+        </main>
+    </div>
+    <div class="modal" id="modal" hidden><div class="dialog report-dialog" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+        <h3 id="mTitle">Report submission</h3><p id="mMeta" class="hint"></p><div id="mSummary" class="snapshot-summary"></div>
+        <div class="fld"><label for="reviewNote">Review note</label><textarea id="reviewNote" maxlength="1000" rows="3" placeholder="Add a note for the staff member (optional)"></textarea></div>
+        <div class="dlg-btns"><button type="button" class="btn ghost" id="mDownload">Export CSV</button><button type="button" class="btn ghost" id="mClose">Close</button><button type="button" class="btn ghost" data-save-status="reviewed">Mark reviewed</button><button type="button" class="btn ghost" data-save-status="returned">Return</button><button type="button" class="btn solid" data-save-status="approved">Approve</button></div>
+    </div></div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script><script src="reports.js"></script>
+</body>
+</html>

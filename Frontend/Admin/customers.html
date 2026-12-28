@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Admin </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="customers.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="customers">
+
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1><span>Online Reservation and Management System</span><small>Wavefront and Villacruz Resort</small></h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div>
+            </div>
+            <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <div><b>Administrator</b><small>Administrator</small></div> ⌄
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="head">
+                <h2>Customers</h2>
+                <div class="crumbs"><a href="dashboard.html">🏠 Dashboard</a><span>›</span><a
+                        href="#">Customers</a><span>›</span><b>All Customers</b></div>
+            </div>
+
+            <div class="stats-row">
+                <section class="stats" id="stats"></section>
+                <button type="button" class="btn solid" id="addBtn">＋ &nbsp;Add Customer</button>
+            </div>
+
+            <div class="layout">
+                <section class="card list">
+                    <div class="toolbar">
+                        <div class="search"><span>🔍</span><input id="search" type="search"
+                                placeholder="Search customers by name, email or phone..." autocomplete="off"></div>
+                        <select id="statusFilter" aria-label="Status">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="pending">Pending verification</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                        <select id="groupFilter" aria-label="Group">
+                            <option value="all">All Groups</option>
+                            <option>New</option>
+                            <option>VIP</option>
+                            <option>Premium</option>
+                            <option>Regular</option>
+                        </select>
+                        <button type="button" class="btn ghost" id="filterBtn">⛉ &nbsp;Filter</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Contact Information</th>
+                                    <th>Customer Group</th>
+                                    <th class="c">Total Reservations</th>
+                                    <th>Total Spent</th>
+                                    <th class="c">Status</th>
+                                    <th class="c">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-foot"><small id="showing"></small>
+                        <div class="pager" id="pager"></div>
+                    </div>
+                </section>
+
+                <aside class="side">
+                    <section class="card" id="details"></section>
+                    <section class="card">
+                        <div class="rh">
+                            <h3>Recent Reservations</h3><a href="reservations.html">View All</a>
+                        </div>
+                        <ul class="bk" id="reservations"></ul>
+                    </section>
+                    <section class="card">
+                        <h3>Quick Actions</h3>
+                        <a href="reservation.html" class="qa"><span>＋</span>New Reservation</a>
+                        <a href="#" class="qa" id="qaBook"><span>🗒</span>View Reservation History</a>
+                        <a href="payments.html" class="qa"><span>💳</span>View Payment History</a>
+                        <a href="#" class="qa" id="qaEdit"><span>✎</span>Edit Customer</a>
+                    </section>
+                </aside>
+            </div>
+
+            <p class="notice">ⓘ &nbsp;Customer data is used to improve service and customer experience. Ensure all
+                information is accurate and up to date.</p>
+        </main>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+        <form class="dialog" id="form" novalidate>
+            <h3 id="fTitle">Add Customer</h3>
+            <div class="fld"><label for="cName">Full Name <i>*</i></label><input id="cName" type="text"
+                    autocomplete="off"></div>
+            <div class="fld"><label for="cEmail">Email <i>*</i></label><input id="cEmail" type="email"
+                    autocomplete="off"></div>
+            <div class="fld"><label for="cPhone">Phone <em>(optional)</em></label><input id="cPhone" type="tel"
+                    placeholder="+63 9XX XXX XXXX" autocomplete="off"></div>
+            <div id="createFields" hidden>
+                <div class="fld"><label for="cPassword">Temporary password <i>*</i></label><input id="cPassword" type="password"
+                        minlength="8" autocomplete="new-password" placeholder="At least 8 characters, letters and numbers"></div>
+                <div class="fld"><label for="cConfirmPassword">Confirm password <i>*</i></label><input id="cConfirmPassword" type="password"
+                        minlength="8" autocomplete="new-password"></div>
+                <p class="account-note">The customer account stays pending until the customer verifies the email address. The verification code is sent to that email.</p>
+                <label class="consent"><input id="cTerms" type="checkbox"> Customer agreed to the Terms of Service and Privacy Policy.</label>
+            </div>
+            <div class="two-f" id="editFields">
+                <div class="fld"><label for="cGroup">Group</label><select id="cGroup">
+                        <option>Regular</option>
+                        <option>Premium</option>
+                        <option>VIP</option>
+                    </select></div>
+                <div class="fld"><label for="cStatus">Status</label><select id="cStatus">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select></div>
+            </div>
+            <div class="dlg-btns"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button
+                    type="submit" class="btn solid">Save</button></div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="customers.js"></script>
+</body>
+
+</html>

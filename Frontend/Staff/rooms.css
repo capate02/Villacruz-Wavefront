@@ -1,0 +1,54 @@
+.tabs.pad {
+    padding: 0 20px;
+}
+
+table {
+    min-width: 880px;
+}
+
+.un {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+}
+
+.un .tile {
+    width: 66px;
+    height: 50px;
+    font-size: 22px;
+}
+
+.ty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vc {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 12px;
+}
+
+.mt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.mt b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: var(--navy);
+}
+
+.lay {
+    grid-template-columns: minmax(0, 1fr) 260px;
+}

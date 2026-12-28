@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Admin </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="room-add.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="rooms-add">
+
+    <!-- ===== SIDEBAR (same block on every page) ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <img src="../Images/logo.png" alt="Wavefront Beach Resort & Villacruz Nature's Resort">
+        </div>
+
+        <div class="user">
+            <div class="avatar">JD</div>
+            <div><b>Administrator</b><small>Administrator</small><em><i></i>Online</em></div>
+        </div>
+
+        <nav class="menu" id="menu">
+            <a href="dashboard.html" class="item" data-page="dashboard">
+                <span class="ic">🏠</span><span class="tx">Dashboard</span>
+            </a>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">📅</span><span class="tx">Reservations</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="reservation.html" class="sub-item" data-page="reservations"><i></i>All Reservations</a>
+                    <a href="reservation.html" class="sub-item" data-page="new-reservation"><i></i>New Reservation</a>
+                    <a href="calendar.html" class="sub-item" data-page="calendar"><i></i>Calendar View</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">🛏️</span><span class="tx">Rooms &amp; Cottages</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="rooms.html" class="sub-item" data-page="rooms"><i></i>All Rooms &amp; Cottages</a>
+                    <a href="room-add.html" class="sub-item" data-page="rooms-add"><i></i>Add Room / Cottage</a>
+                    <a href="rooms-categories.html" class="sub-item" data-page="rooms-categories"><i></i>Room Categories</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">💳</span><span class="tx">Payments</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="payments.html" class="sub-item" data-page="payments"><i></i>All Payments</a>
+                    <a href="payments-verify.html" class="sub-item" data-page="payments-verify"><i></i>Verify Payments</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">👥</span><span class="tx">Customers</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="customers.html" class="sub-item" data-page="customers"><i></i>All Customers</a>
+                    <a href="customer-add.html" class="sub-item" data-page="customers-add"><i></i>Add Customer</a>
+                </div>
+            </div>
+
+            <a href="staff.html" class="item" data-page="staff"><span class="ic">🧑‍💼</span><span class="tx">Staff
+                    Accounts</span></a>
+            <a href="reports.html" class="item" data-page="reports"><span class="ic">📊</span><span class="tx">Reports</span><span
+                    class="chev arrow">›</span></a>
+            <a href="settings.html" class="item" data-page="settings"><span class="ic">⚙️</span><span class="tx">System
+                    Settings</span></a>
+            <a href="audit.html" class="item" data-page="audit"><span class="ic">📋</span><span class="tx">Audit Logs</span></a>
+        </nav>
+
+        <a href="../login.html" class="logout"><span class="ic">⎋</span><span class="tx">Log Out</span></a>
+
+        <div class="promo">
+            <img src="../Images/sunset.png" alt="">
+            <b>Wavefront and Villacruz Resort</b>
+            <p>Delivering unforgettable experiences.</p>
+        </div>
+    </aside>
+
+    <!-- ===== PAGE ===== -->
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1>
+                <span>Online Reservation and Management System</span>
+                <small>Wavefront and Villacruz Resort</small>
+            </h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div>
+            </div>
+            <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <div><b>Administrator</b><small>Administrator</small></div> ⌄
+            </div>
+        </header>
+
+        <div class="crumbs">
+            <a href="dashboard.html">🏠</a>
+            <a href="rooms.html">Rooms &amp; Cottages</a>
+            <span>›</span>
+            <b>Add Room / Cottage</b>
+        </div>
+
+        <main class="content">
+            <section class="card title-card">
+                <a href="rooms.html" class="back" aria-label="Back to rooms">‹</a>
+                <div>
+                    <h2>Add Room / Cottage</h2>
+                    <p>Fill in the details below to add a new room or cottage.</p>
+                </div>
+            </section>
+
+            <form id="roomForm" novalidate>
+                <div class="layout">
+
+                    <!-- LEFT -->
+                    <div class="col">
+                        <section class="card">
+                            <h3>Basic Information</h3>
+                            <div class="row c2">
+                                <div class="fld"><label for="type">Type <i>*</i></label>
+                                    <select id="type"></select>
+                                </div>
+                                <div class="fld"><label for="name">Room / Cottage Name <i>*</i></label>
+                                    <input id="name" type="text" placeholder="Enter room or cottage name"
+                                        autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="row c2">
+                                <div class="fld"><label for="unit">Unit / Room Number <i>*</i></label>
+                                    <input id="unit" type="text" placeholder="Enter unit or room number"
+                                        autocomplete="off">
+                                </div>
+                                <div class="fld"><label for="capacity">Capacity <i>*</i></label>
+                                    <div class="with-ic right"><select id="capacity"></select><span>👥</span></div>
+                                </div>
+                            </div>
+                            <div class="fld"><label for="desc">Description</label>
+                                <div class="area">
+                                    <textarea id="desc" rows="5" maxlength="500"
+                                        placeholder="Enter description of the room or cottage..."></textarea>
+                                    <small id="count">0 / 500</small>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <h3>Room Images</h3>
+                            <p class="sub">Upload clear photos of the room or cottage. You can upload up to 5 images.
+                            </p>
+
+                            <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload images">
+                                <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 9a4 4 0 0 1 0 9" />
+                                    <path d="m12 12-3 3m3-3 3 3m-3-3v8" />
+                                </svg>
+                                <b>Click to upload or drag and drop</b>
+                                <small>PNG, JPG or JPEG (Max. 5MB each)</small>
+                                <input id="file" type="file" accept="image/png,image/jpeg" multiple hidden>
+                            </div>
+
+                            <div class="slots" id="slots"></div>
+                        </section>
+
+                        <section class="card">
+                            <h3>Category</h3>
+                            <p class="sub">Select a category for this room or cottage.</p>
+                            <div class="fld half"><select id="category"></select></div>
+                        </section>
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="col">
+                        <section class="card">
+                            <h3>Amenities &amp; Features</h3>
+                            <p class="sub">Select all that apply.</p>
+                            <div class="amen" id="amen"></div>
+                        </section>
+
+                        <section class="card">
+                            <h3>Pricing</h3>
+                            <p class="sub">Set the rate and additional pricing information.</p>
+                            <div class="fld"><label for="rate">Rate per Night (PHP) <i>*</i></label>
+                                <div class="peso"><span>₱</span><input id="rate" type="number" min="0" step="0.01"
+                                        placeholder="0.00"></div>
+                            </div>
+                            <div class="fld"><label for="extra">Extra Person Charge (PHP)</label>
+                                <div class="peso"><span>₱</span><input id="extra" type="number" min="0" step="0.01"
+                                        placeholder="0.00"></div>
+                            </div>
+                            <div class="fld"><label for="child">Children Charge (PHP)</label>
+                                <div class="peso"><span>₱</span><input id="child" type="number" min="0" step="0.01"
+                                        placeholder="0.00"></div>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <h3>Availability</h3>
+                            <p class="sub">Set the room or cottage status.</p>
+                            <div class="fld"><label for="status">Status <i>*</i></label>
+                                <select id="status">
+                                    <option value="available" selected>Available</option>
+                                    <option value="occupied">Occupied</option>
+                                    <option value="maintenance">Maintenance</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="fld"><label for="from">Available From <i>*</i></label>
+                                <div class="with-ic left"><span>📅</span><input id="from" type="date"></div>
+                            </div>
+                            <div class="fld"><label for="to">Available To <em>(Optional)</em></label>
+                                <div class="with-ic left"><span>📅</span><input id="to" type="date"><button
+                                        type="button" class="clear" id="clearTo">Clear</button></div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <div class="actionbar">
+                    <button type="button" class="btn ghost" id="cancel">Cancel</button>
+                    <button type="button" class="btn outline" id="draft">Save as Draft</button>
+                    <button type="submit" class="btn solid">🗓 &nbsp;Save Room / Cottage</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="room-add.js"></script>
+</body>
+
+</html>

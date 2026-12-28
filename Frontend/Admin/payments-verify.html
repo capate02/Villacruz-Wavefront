@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Admin </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="payments.css">
+    <link rel="stylesheet" href="payments-verify.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="payments-verify">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <img src="../Images/logo.png" alt="Wavefront Beach Resort & Villacruz Nature's Resort">
+        </div>
+
+        <div class="user">
+            <div class="avatar">JD</div>
+            <div><b>Administrator</b><small>Administrator</small><em><i></i>Online</em></div>
+        </div>
+
+        <nav class="menu" id="menu">
+            <a href="dashboard.html" class="item" data-page="dashboard">
+                <span class="ic">🏠</span><span class="tx">Dashboard</span>
+            </a>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">📅</span><span class="tx">Reservations</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="reservations.html" class="sub-item" data-page="reservations"><i></i>All Reservations</a>
+                    <a href="reservation.html" class="sub-item" data-page="new-reservation"><i></i>New Reservation</a>
+                    <a href="calendar.html" class="sub-item" data-page="calendar"><i></i>Calendar View</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">🛏️</span><span class="tx">Rooms &amp; Cottages</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="rooms.html" class="sub-item" data-page="rooms"><i></i>All Rooms &amp; Cottages</a>
+                    <a href="room-add.html" class="sub-item" data-page="rooms-add"><i></i>Add Room / Cottage</a>
+                    <a href="rooms-categories.html" class="sub-item" data-page="rooms-categories"><i></i>Room Categories</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">💳</span><span class="tx">Payments</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="payments.html" class="sub-item" data-page="payments"><i></i>All Payments</a>
+                    <a href="payments-verify.html" class="sub-item" data-page="payments-verify"><i></i>Verify Payments</a>
+                    <a href="payment-methods.html" class="sub-item" data-page="payment-methods"><i></i>Payment Methods</a>
+                    <a href="refunds.html" class="sub-item" data-page="refunds"><i></i>Refunds</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">👥</span><span class="tx">Customers</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="customers.html" class="sub-item" data-page="customers"><i></i>All Customers</a>
+                    <a href="customer-add.html" class="sub-item" data-page="customers-add"><i></i>Add Customer</a>
+                </div>
+            </div>
+
+            <a href="staff.html" class="item" data-page="staff"><span class="ic">🧑‍💼</span><span class="tx">Staff Accounts</span></a>
+            <a href="reports.html" class="item" data-page="reports"><span class="ic">📊</span><span class="tx">Reports</span><span class="chev arrow">›</span></a>
+            <a href="settings.html" class="item" data-page="settings"><span class="ic">⚙️</span><span class="tx">System Settings</span></a>
+            <a href="audit.html" class="item" data-page="audit"><span class="ic">📋</span><span class="tx">Audit Logs</span></a>
+        </nav>
+
+        <a href="../login.html" class="logout"><span class="ic">⎋</span><span class="tx">Log Out</span></a>
+
+        <div class="promo">
+            <img src="../Images/sunset.png" alt="">
+            <b>Wavefront and Villacruz Resort</b>
+            <p>Delivering unforgettable experiences.</p>
+        </div>
+    </aside>
+
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1><span>Online Reservation and Management System</span><small>Wavefront and Villacruz Resort</small></h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div>
+            </div>
+            <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <div><b>Administrator</b><small>Administrator</small></div> ⌄
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="head">
+                <h2>Verify Payments</h2>
+                <div class="crumbs"><a href="dashboard.html">🏠 Dashboard</a><span>›</span><a
+                        href="payments.html">Payments</a><span>›</span><a href="#">Verify Payments</a><span>›</span><b
+                        id="crumbId"></b></div>
+            </div>
+
+            <div class="actions-row">
+                <a href="payments.html" class="btn ghost">‹ &nbsp;Back to Verify Payments</a>
+                <span class="grow"></span>
+                <button type="button" class="btn warn" id="btnPending">✕ &nbsp;Reject Payment</button>
+                <button type="button" class="btn solid" id="btnDone">✔ &nbsp;Mark as Completed</button>
+            </div>
+
+            <section class="card sum" id="sum"></section>
+
+            <div class="layout">
+                <div class="main">
+                    <div class="tabs" id="tabs">
+                        <button class="tab on" data-tab="details">🗒 Payment Details</button>
+                        <button class="tab" data-tab="proof">🧾 Payment Record</button>
+                        <button class="tab" data-tab="reservation">📅 Reservation Details</button>
+                        <button class="tab" data-tab="history">🕘 History</button>
+                    </div>
+
+                    <div class="panel on" id="tab-details">
+                        <div class="two">
+                            <div class="col">
+                                <section class="card">
+                                    <h3>Payment Information</h3>
+                                    <div id="info"></div>
+                                </section>
+                                <section class="card">
+                                    <h3>Admin Notes <span class="opt">(Optional)</span></h3>
+                                    <textarea id="notes" rows="5" maxlength="300"
+                                        placeholder="Add a note about this payment..."></textarea>
+                                    <small id="count">0 / 300 characters</small>
+                                </section>
+                            </div>
+                            <section class="card">
+                                <div class="rh">
+                                    <h3>Proof of Payment</h3><button type="button" class="btn ghost green sm"
+                                        id="zoomBtn">🔍 Zoom</button>
+                                </div>
+                                <div id="receipt1"></div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <div class="panel" id="tab-proof">
+                        <section class="card">
+                            <h3>Proof of Payment</h3>
+                            <div id="receipt2" class="center"></div>
+                        </section>
+                    </div>
+                    <div class="panel" id="tab-reservation">
+                        <section class="card">
+                            <h3>Reservation Details</h3>
+                            <div id="reservation"></div>
+                        </section>
+                    </div>
+                    <div class="panel" id="tab-history">
+                        <section class="card">
+                            <h3>History</h3>
+                            <ul class="timeline" id="history"></ul>
+                        </section>
+                    </div>
+                </div>
+
+                <aside class="side">
+                    <section class="card">
+                        <h3>Payment Summary</h3>
+                        <div id="psum"></div>
+                    </section>
+                    <section class="card guide">
+                        <h3>Verification Guidelines</h3>
+                        <ol>
+                            <li>Verify the amount paid</li>
+                            <li>Check the reference number</li>
+                            <li>Confirm the sender details</li>
+                            <li>Ensure the payment method is correct</li>
+                            <li>Click "Mark as Completed" if valid</li>
+                        </ol>
+                    </section>
+                    <section class="card">
+                        <h3>Quick Actions</h3>
+                        <a href="#" class="qa" id="contact"><span>📞</span>Contact Guest</a>
+                        <a href="reservations.html" class="qa"><span>📅</span>View Reservation</a>
+                    </section>
+                </aside>
+            </div>
+
+            <p class="notice">ⓘ &nbsp;Please verify the payment details and proof of payment. Once verified, the payment
+                status will be marked as completed.</p>
+        </main>
+    </div>
+
+    <div class="modal" id="zoom" hidden>
+        <div class="dialog wide">
+            <div id="receiptZoom"></div>
+            <div class="dlg-btns"><button type="button" class="btn solid" id="zClose">Close</button></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="pay-utils.js"></script>
+    <script src="payments-verify.js"></script>
+</body>
+
+</html>

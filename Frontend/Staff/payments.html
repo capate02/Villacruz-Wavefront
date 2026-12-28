@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Staff </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="payments.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="payments">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-title="Payments"
+            data-sub="View and manage all payments and transactions."></header>
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <div class="toolbar">
+                <div class="search"><span>🔍</span><input id="q" type="search"
+                        placeholder="Search by guest name, reservation ID or reference no..." autocomplete="off"></div>
+                <select id="fSt" aria-label="Status">
+                    <option value="all">All Status</option>
+                    <option>Paid</option>
+                    <option>Pending</option>
+                    <option>Rejected</option>
+                    <option>Refunded</option>
+                </select>
+                <select id="fMe" aria-label="Method">
+                    <option value="all">All Payment Methods</option>
+                    <option>Cash</option>
+                    <option>GCash</option>
+                    <option>Maya</option>
+                    <option>Bank Transfer</option>
+                    <option>Card</option>
+                </select>
+                <select id="fTy" aria-label="Type"></select>
+                <select id="fDt" aria-label="Date range">
+                    <option value="month">This Month</option>
+                    <option value="today">Today</option>
+                    <option value="all">All Time</option>
+                </select>
+                <button type="button" class="btn ghost" id="reset">⟲ &nbsp;Reset</button>
+                <button type="button" class="btn solid" id="add">＋ &nbsp;Record Payment</button>
+            </div>
+
+            <div class="lay">
+                <section class="card flush">
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Reference No.</th>
+                                    <th>Guest / Reservation</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Payment Method</th>
+                                    <th>Status</th>
+                                    <th>Date &amp; Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="foot"><small id="showing"></small>
+                        <div class="pager" id="pager"></div><select class="per" id="per"></select>
+                    </div>
+                </section>
+
+                <aside class="side">
+                    <section class="card">
+                        <div class="rh">
+                            <h3>Payment Summary</h3><select class="per" id="sumSel">
+                                <option value="m">This Month</option>
+                                <option value="t">Today</option>
+                            </select>
+                        </div>
+                        <dl class="kv sumkv" id="sum"></dl>
+                        <a href="reports.html" class="vr">▤ &nbsp;View Reports <span>›</span></a>
+                    </section>
+                    <section class="card">
+                        <h3>Payment Methods <small>(This Month)</small></h3>
+                        <div class="ov">
+                            <div class="donut" id="donut"></div>
+                            <ul class="leg" id="legend"></ul>
+                        </div>
+                    </section>
+                    <section class="card">
+                        <h3>Quick Actions</h3>
+                        <div class="ql"><button id="qaAdd"><span>＋</span>Record Payment<i
+                                    class="go">›</i></button><a href="bookings.html"><span>✔</span>Review reservation payments<i
+                                    class="go">›</i></a><button id="qaAll"><span>▤</span>View All Transactions<i
+                                    class="go">›</i></button><a href="settings.html"><span>⚙</span>Payment Settings<i
+                                    class="go">›</i></a></div>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="vModal" hidden>
+        <div class="dialog">
+            <h3 id="vTitle">Payment</h3>
+            <dl class="kv" id="vBody"></dl>
+            <div class="dlg-btns" id="vBtns"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="fModal" hidden>
+        <form class="dialog" id="form" novalidate>
+            <h3>Record Payment</h3>
+            <div class="two-f">
+                <div class="fld"><label for="pBook">Reservation / Walk-in Booking <i>*</i></label><select id="pBook"></select></div>
+                <div class="fld"><label for="pGuest">Guest Name</label><input id="pGuest" type="text" readonly></div>
+            </div>
+            <div class="two-f">
+                <div class="fld"><label for="pAmt">Amount (PHP) <i>*</i></label><input id="pAmt" type="number" min="0" step="0.01"></div>
+                <div class="fld"><label for="pMethod">Payment Method</label><select id="pMethod">
+                        <option>Cash</option>
+                        <option>GCash</option>
+                        <option>Maya</option>
+                        <option>Bank Transfer</option>
+                        <option>Card</option>
+                    </select></div>
+            </div>
+            <div class="fld"><label for="pReference">Payment Reference</label><input id="pReference" type="text" maxlength="100" placeholder="Optional"></div>
+            <div class="dlg-btns"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button
+                    type="submit" class="btn solid">Save Payment</button></div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="payments.js"></script>
+</body>
+
+</html>

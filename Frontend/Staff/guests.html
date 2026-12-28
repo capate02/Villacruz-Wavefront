@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Staff </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="guests.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="guests">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-title="Guests" data-sub="View, search and manage all guest records.">
+        </header>
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <div class="lay">
+                <div class="main">
+                    <div class="toolbar">
+                        <div class="search"><span>🔍</span><input id="q" type="search"
+                                placeholder="Search guest name, contact, email or reservation ID..." autocomplete="off">
+                        </div>
+                        <select id="fRes" aria-label="Resort">
+                            <option value="all">All Resorts</option>
+                            <option value="0">Wavefront Beach Resort</option>
+                            <option value="1">Villa Cruz Nature's Resort</option>
+                        </select>
+                        <select id="fSt" aria-label="Status">
+                            <option value="all">All Status</option>
+                            <option>In-house</option>
+                            <option>Upcoming</option>
+                            <option>Checked-out</option>
+                            <option>Registered</option>
+                        </select>
+                        <select id="fTy" aria-label="Type">
+                            <option value="all">All Type</option>
+                            <option>Regular</option>
+                            <option>Walk-in</option>
+                            <option>Group</option>
+                        </select>
+                        <button type="button" class="btn ghost" id="reset">⟲ &nbsp;Reset</button>
+                        <button type="button" class="btn solid" id="add">＋ &nbsp;Add Guest</button>
+                    </div>
+                    <section class="card flush">
+                        <div class="tw">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Guest Name</th>
+                                        <th>Contact</th>
+                                        <th>Resort</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Last Visit</th>
+                                        <th class="c">Total Reservations</th>
+                                        <th class="c">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rows"></tbody>
+                            </table>
+                        </div>
+                        <div class="foot"><small id="showing"></small>
+                            <div class="pager" id="pager"></div><select class="per" id="per"></select>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="side">
+                    <section class="card" id="details"></section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="fModal" hidden>
+        <form class="dialog" id="form" novalidate>
+            <h3 id="fTitle">Add Guest</h3>
+            <div class="fld"><label for="gName">Full Name <i>*</i></label><input id="gName" type="text"
+                    autocomplete="off"></div>
+            <div class="two-f">
+                <div class="fld"><label for="gPhone">Contact <i>*</i></label><input id="gPhone" type="tel"
+                        placeholder="+63 9XX XXX XXXX"></div>
+                <div class="fld"><label for="gEmail">Email <i>*</i></label><input id="gEmail" type="email"></div>
+            </div>
+            <div class="two-f">
+                <div class="fld"><label for="gRes">Resort</label><select id="gRes">
+                        <option value="0">Wavefront Beach Resort</option>
+                        <option value="1">Villa Cruz Nature's Resort</option>
+                    </select></div>
+                <div class="fld"><label for="gType">Type</label><select id="gType">
+                        <option>Regular</option>
+                        <option>Walk-in</option>
+                        <option>Group</option>
+                    </select></div>
+            </div>
+            <div class="two-f">
+                <div class="fld"><label for="gStatus">Status</label><select id="gStatus">
+                        <option>In-house</option>
+                        <option>Checked-in</option>
+                        <option>Checked-out</option>
+                    </select></div>
+                <div class="fld"><label for="gDob">Date of Birth</label><input id="gDob" type="date"></div>
+            </div>
+            <div class="fld"><label for="gAddr">Address</label><input id="gAddr" type="text"></div>
+            <div class="fld"><label for="gNat">Nationality</label><input id="gNat" type="text" value="Filipino"></div>
+            <div class="fld"><label for="gNotes">Notes</label><textarea id="gNotes" rows="2"></textarea></div>
+            <div class="dlg-btns"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button
+                    type="submit" class="btn solid">Save Guest</button></div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="guests.js"></script>
+</body>
+
+</html>

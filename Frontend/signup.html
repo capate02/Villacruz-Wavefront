@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wavefront & Villacruz | Create Account</title>
+    <link rel="icon" type="image/png" href="Images/logo.png">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Great+Vibes&display=swap">
+    <link rel="stylesheet" href="signup.css">
+  <script src="api-config.js"></script>
+</head>
+
+<body>
+    <svg class="icon-sprite" aria-hidden="true">
+        <symbol id="i-user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4 4-7 8-7s8 3 8 7" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m-3-3h6" />
+        </symbol>
+        <symbol id="i-user-plus" viewBox="0 0 24 24">
+            <circle cx="9.5" cy="8" r="4" />
+            <path d="M2 21c0-4 3.5-7 7.5-7 1.5 0 2.8.4 4 1M19 8v6M16 11h6" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z" />
+            <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+            <path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z" />
+            <path d="m9 12 2 2 4-4" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+            <path
+                d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.1 10a16 16 0 0 0 6 6l1.6-1.9a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.6 1.9Z" />
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+        </symbol>
+        <symbol id="i-headset" viewBox="0 0 24 24">
+            <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+            <rect x="2.5" y="14" width="4" height="6" rx="1.5" />
+            <rect x="17.5" y="14" width="4" height="6" rx="1.5" />
+            <path d="M19.5 20c0 1.5-2 2-5 2" />
+        </symbol>
+    </svg>
+
+    <main class="stage">
+        <section class="signup-card">
+            <header class="signup-header">
+                <img class="brand-logo" src="Images/logo.png"
+                    alt="Wavefront Beach Resort and Villa Cruz Nature's Resort">
+                <h1>Create Your Account</h1>
+                <p>Sign up to get started with Wavefront &amp; Villa Cruz Resort</p>
+            </header>
+
+            <nav class="tabs" aria-label="Account">
+                <a class="tab" href="login.html"><svg class="ic">
+                        <use href="#i-user" />
+                    </svg>Log In</a>
+                <a class="tab active" href="signup.html" aria-current="page"><svg class="ic">
+                        <use href="#i-user-plus" />
+                    </svg>Create Account</a>
+            </nav>
+
+            <form id="regForm" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="rName">Full Name</label>
+                        <div class="input" id="rNameBox"><svg class="ic">
+                                <use href="#i-user" />
+                            </svg><input id="rName" type="text" placeholder="Enter your full name" autocomplete="name">
+                        </div>
+                        <div class="err" id="rNameErr">Please enter your full name.</div>
+                    </div>
+                    <div class="field">
+                        <label for="rEmail">Email Address</label>
+                        <div class="input" id="rEmailBox"><svg class="ic">
+                                <use href="#i-mail" />
+                            </svg><input id="rEmail" type="email" placeholder="Enter your email address"
+                                autocomplete="email"></div>
+                        <div class="err" id="rEmailErr">Please enter a valid email address.</div>
+                    </div>
+                    <div class="field">
+                        <label for="rPass">Password</label>
+                        <div class="input" id="rPassBox"><svg class="ic">
+                                <use href="#i-lock" />
+                            </svg><input id="rPass" type="password" placeholder="Create a password"
+                                autocomplete="new-password"><button type="button" class="eye" data-eye="rPass"
+                                aria-label="Show password"><svg class="ic">
+                                    <use href="#i-eye" />
+                                </svg></button></div>
+                        <div class="hint" id="rHint"><svg class="ic">
+                                <use href="#i-shield" />
+                            </svg>At least 8 characters long with letters and numbers</div>
+                        <div class="err" id="rPassErr">Use at least 8 characters with letters and numbers.</div>
+                    </div>
+                    <div class="field">
+                        <label for="rConfirm">Confirm Password</label>
+                        <div class="input" id="rConfirmBox"><svg class="ic">
+                                <use href="#i-lock" />
+                            </svg><input id="rConfirm" type="password" placeholder="Confirm your password"
+                                autocomplete="new-password"><button type="button" class="eye" data-eye="rConfirm"
+                                aria-label="Show password"><svg class="ic">
+                                    <use href="#i-eye" />
+                                </svg></button></div>
+                        <div class="err" id="rConfirmErr">Passwords do not match.</div>
+                    </div>
+                    <div class="field">
+                        <label for="rPhone">Phone Number</label>
+                        <div class="input" id="rPhoneBox"><svg class="ic">
+                                <use href="#i-phone" />
+                            </svg><input id="rPhone" type="tel" placeholder="Enter your phone number"
+                                autocomplete="tel"></div>
+                        <div class="err" id="rPhoneErr">Please enter your phone number.</div>
+                    </div>
+                    <div class="field">
+                        <label for="rType">User Type</label>
+                        <div class="input select-input" id="rTypeBox"><svg class="ic">
+                                <use href="#i-users" />
+                            </svg><select id="rType">
+                                <option value="">Select user type</option>
+                                <option value="guest">Guest</option>
+                                <option value="staff">Staff</option>
+                                <option value="admin">Admin</option>
+                            </select><span class="chevron"></span></div>
+                        <div class="err" id="rTypeErr">Please select a user type.</div>
+                    </div>
+                    <div class="field" id="rAccessCodeField" hidden>
+                        <label for="rAccessCode">Staff / Admin Access Code</label>
+                        <div class="input" id="rAccessCodeBox"><svg class="ic">
+                                <use href="#i-lock" />
+                            </svg><input id="rAccessCode" type="password" autocomplete="off"
+                                placeholder="Enter the code from your administrator"></div>
+                        <div class="hint">Privileged accounts require an administrator-issued code.</div>
+                        <div class="err" id="rAccessCodeErr">Enter a valid access code.</div>
+                    </div>
+                </div>
+                <label class="check terms-check"><input type="checkbox" id="terms"><span>I agree to the <a
+                            href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span></label>
+                <div class="err terms-error" id="termsErr">You must accept the terms to continue.</div>
+                <button class="btn" type="submit"><svg class="ic">
+                        <use href="#i-user-plus" />
+                    </svg>Create Account</button>
+            </form>
+
+            <section class="verify-panel" id="verifyPanel" hidden aria-labelledby="verifyTitle">
+                <h2 id="verifyTitle">Verify your email</h2>
+                <p class="verify-copy">Enter the 6-digit code sent to <strong id="verifyEmailTarget"></strong>.</p>
+                <p class="verify-copy">During local development, the code also appears in the Backend terminal.</p>
+                <form id="verifyForm" novalidate>
+                    <div class="field">
+                        <label for="verificationCode">Verification code</label>
+                        <div class="input" id="verificationCodeBox">
+                            <svg class="ic">
+                                <use href="#i-shield" />
+                            </svg>
+                            <input id="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code"
+                                maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit code" required>
+                        </div>
+                        <div class="err" id="verificationCodeErr">Enter the 6-digit code from your email.</div>
+                    </div>
+                    <button class="btn" id="verifySubmit" type="submit">Verify Email</button>
+                </form>
+                <form id="resendForm" class="resend-form" novalidate>
+                    <label for="resendEmail">Didn't receive a code? Resend it to:</label>
+                    <div class="input resend-input">
+                        <svg class="ic">
+                            <use href="#i-mail" />
+                        </svg>
+                        <input id="resendEmail" type="email" autocomplete="email" placeholder="Enter your email address"
+                            required>
+                    </div>
+                    <button class="btn resend-btn" id="resendSubmit" type="submit">Resend Verification Code</button>
+                </form>
+                <p class="switch verify-login">Already verified? <a href="login.html">Log in here →</a></p>
+            </section>
+
+            <div class="divider"><span>or</span></div>
+            <p class="switch">Already have an account? <a href="login.html">Log in here <span
+                        aria-hidden="true">→</span></a></p>
+            <div class="trust-bar">
+                <div><span class="trust-icon"><svg class="ic">
+                            <use href="#i-shield" />
+                        </svg></span><b>Secure &amp; Reliable</b><small>Your data is safe</small></div>
+                <div><span class="trust-icon"><svg class="ic">
+                            <use href="#i-calendar" />
+                        </svg></span><b>Easy Booking</b><small>Book anytime, anywhere</small></div>
+                <div><span class="trust-icon"><svg class="ic">
+                            <use href="#i-headset" />
+                        </svg></span><b>24/7 Support</b><small>We're here to help</small></div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <span class="footer-shield"><svg class="ic">
+                <use href="#i-shield" />
+            </svg></span>
+        <div>
+            <p>&copy; 2026 Wavefront Beach Resort &amp; Villa Cruz Nature's Resort</p><span class="script">Two Resorts,
+                One Unforgettable Experience.</span>
+        </div>
+    </footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="signup.js"></script>
+</body>
+
+</html>

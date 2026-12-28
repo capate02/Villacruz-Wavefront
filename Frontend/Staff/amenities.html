@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Staff </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="amenities.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="amenities">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-title="Amenities" data-sub="Manage resort amenities and facilities.">
+        </header>
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <div class="toolbar">
+                <div class="search"><span>🔍</span><input id="q" type="search"
+                        placeholder="Search amenity name or keyword..." autocomplete="off"></div>
+                <select id="fCat" aria-label="Category"></select>
+                <select id="fSt" aria-label="Status">
+                    <option value="all">All Status</option>
+                    <option>Available</option>
+                    <option>Under Maintenance</option>
+                    <option>Unavailable</option>
+                </select>
+                <select id="fRes" aria-label="Resort">
+                    <option value="all">All Resorts</option>
+                    <option value="0">Wavefront Beach Resort</option>
+                    <option value="1">Villa Cruz Nature's Resort</option>
+                </select>
+                <button type="button" class="btn ghost" id="reset">⟲ &nbsp;Reset</button>
+                <button type="button" class="btn solid" id="add">＋ &nbsp;Add Amenity</button>
+            </div>
+
+            <div class="lay">
+                <section class="card flush">
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Amenity Name</th>
+                                    <th>Category</th>
+                                    <th>Resort</th>
+                                    <th>Status</th>
+                                    <th>Availability / Details</th>
+                                    <th>Fee</th>
+                                    <th class="c">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="foot"><small id="showing"></small>
+                        <div class="pager" id="pager"></div><select class="per" id="per"></select>
+                    </div>
+                </section>
+
+                <aside class="side">
+                    <section class="card">
+                        <h3>Categories</h3>
+                        <ul class="cats" id="cats"></ul>
+                    </section>
+                    <section class="card">
+                        <h3>Customer Amenity Categories</h3>
+                        <div class="ov">
+                            <div class="donut" id="donut"></div>
+                            <ul class="leg" id="usage"></ul>
+                        </div>
+                        <div class="tot"><span>Listed facilities</span><b id="amenityTotal">0</b></div>
+                    </section>
+                    <section class="card">
+                        <h3>Quick Actions</h3>
+                        <div class="ql"><button id="qaAdd"><span>＋</span>Add Amenity<i class="go">›</i></button><button
+                                id="qaLogs"><span>🔧</span>View Maintenance Logs<i class="go">›</i></button><a
+                                href="bookings.html"><span>📅</span>Amenity Bookings<i class="go">›</i></a></div>
+                    </section>
+                    <section class="card help"><span class="hi">🎧</span>
+                        <div><b>Need Help?</b>
+                            <p>Contact the facilities team for assistance.</p>
+                        </div><button class="btn solid" id="contact">Contact Facilities Team</button>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="fModal" hidden>
+        <form class="dialog" id="form" novalidate>
+            <h3 id="fTitle">Add Amenity</h3>
+            <div class="fld"><label for="aName">Amenity Name <i>*</i></label><input id="aName" type="text"
+                    autocomplete="off"></div>
+            <div class="two-f">
+                <div class="fld"><label for="aCat">Category</label><select id="aCat"></select></div>
+                <div class="fld"><label for="aRes">Resort</label><select id="aRes">
+                        <option value="0">Wavefront Beach Resort</option>
+                        <option value="1">Villa Cruz Nature's Resort</option>
+                    </select></div>
+            </div>
+            <div class="fld"><label for="aDescription">Customer page description</label><textarea id="aDescription" rows="3" placeholder="Describe this amenity for guests"></textarea></div>
+            <div class="two-f">
+                <div class="fld"><label for="aStatus">Status</label><select id="aStatus">
+                        <option>Available</option>
+                        <option>Under Maintenance</option>
+                        <option>Unavailable</option>
+                    </select></div>
+                <div class="fld"><label for="aHours">Hours / Details</label><input id="aHours" type="text"
+                        placeholder="e.g. 8:00 AM - 6:00 PM"></div>
+            </div>
+            <div class="two-f">
+                <div class="fld"><label for="aFee">Fee (PHP)</label><input id="aFee" type="number" min="0" value="0">
+                </div>
+                <div class="fld"><label for="aUnit">Per</label><select id="aUnit">
+                        <option>Per Day</option>
+                        <option>Per Person</option>
+                        <option>Per Hour</option>
+                        <option>Per 3 Hours</option>
+                        <option>Complimentary</option>
+                    </select></div>
+            </div>
+            <div class="dlg-btns"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button
+                    type="submit" class="btn solid">Save</button></div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="amenities.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Staff </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="dashboard">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-title="Good morning, Juan! 👋"
+            data-sub="Here's what's happening at the resorts today."></header>
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <section class="g3">
+                <div class="card">
+                    <div class="rh">
+                        <h3>Today's Schedule</h3><a href="bookings.html">View All</a>
+                    </div>
+                    <ul class="sched" id="sched"></ul>
+                </div>
+                <div class="card">
+                    <div class="rh">
+                        <h3>Recent Reservations</h3><a href="bookings.html">View All</a>
+                    </div>
+                    <ul class="rb" id="recent"></ul>
+                </div>
+                <div class="card">
+                    <div class="rh">
+                        <h3>Upcoming Events</h3><a href="events.html">View All</a>
+                    </div>
+                    <ul class="evs" id="events"></ul>
+                </div>
+            </section>
+
+            <section class="g3b">
+                <div class="card">
+                    <div class="rh">
+                        <h3>Reservations Overview</h3><select class="per" id="week">
+                            <option value="this">This Week</option>
+                            <option value="last">Last Week</option>
+                        </select>
+                    </div>
+                    <div class="clegend"><span><i style="border-color:#0f5a32"></i>Wavefront Beach Resort</span><span><i
+                                style="border-color:#2563eb"></i>Villa Cruz Nature's Resort</span></div>
+                    <div class="chart" id="chart">
+                        <div class="tip"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Resort Status</h3>
+                    <div id="status"></div>
+                </div>
+                <div class="card">
+                    <h3>Quick Actions</h3>
+                    <div class="ql">
+                        <a href="bookings.html"><span>📅</span>New Reservation</a>
+                        <a href="walkin.html"><span>👤</span>Walk-in Guest</a>
+                        <a href="payments.html"><span>Ⓟ</span>Add Payment</a>
+                        <a href="reports.html"><span>📊</span>View Reports</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="banner">
+                <span class="bi">💬</span>
+                <div><b id="nTitle"></b>
+                    <p>Check your notifications for the latest updates and requests.</p>
+                </div>
+                <a href="notifications.html" class="btn solid">View Notifications</a>
+            </div>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

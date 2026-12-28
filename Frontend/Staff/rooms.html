@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Staff </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="rooms.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="rooms">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-title="Rooms & Cottages"
+            data-sub="Manage room and cottage inventory, availability and status."></header>
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <div class="toolbar">
+                <div class="search"><span>🔍</span><input id="q" type="search"
+                        placeholder="Search room / cottage name or type..." autocomplete="off"></div>
+                <select id="fRes" aria-label="Resort">
+                    <option value="all">All Resorts</option>
+                    <option value="0">Wavefront Beach Resort</option>
+                    <option value="1">Villa Cruz Nature's Resort</option>
+                </select>
+                <select id="fTy" aria-label="Type">
+                    <option value="all">All Types</option>
+                    <option>Room</option>
+                    <option>Cottage</option>
+                </select>
+                <select id="fSt" aria-label="Status">
+                    <option value="all">All Status</option>
+                    <option>Available</option>
+                    <option>Occupied</option>
+                    <option>Reserved</option>
+                    <option>Maintenance</option>
+                    <option>Unavailable</option>
+                </select>
+                <button type="button" class="btn ghost" id="reset">⟲ &nbsp;Reset</button>
+                <button type="button" class="btn solid" id="add">＋ &nbsp;Add Room / Cottage</button>
+            </div>
+
+            <div class="lay">
+                <section class="card flush">
+                    <div class="tabs pad" id="tabs"><button class="tab on" data-t="all">All Units</button><button
+                            class="tab" data-t="Room">Rooms</button><button class="tab"
+                            data-t="Cottage">Cottages</button></div>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Unit Code</th>
+                                    <th>Unit Name</th>
+                                    <th>Type</th>
+                                    <th>Resort</th>
+                                    <th>Capacity</th>
+                                    <th>Rate (per night)</th>
+                                    <th>Status</th>
+                                    <th class="c">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="foot"><small id="showing"></small>
+                        <div class="pager" id="pager"></div><select class="per" id="per"></select>
+                    </div>
+                </section>
+
+                <aside class="side">
+                    <section class="card">
+                        <h3>Unit Summary</h3>
+                        <div class="ov">
+                            <div class="donut" id="donut"></div>
+                            <ul class="leg" id="legend"></ul>
+                        </div>
+                        <a href="bookings.html" class="vc">📅 View Calendar <span>→</span></a>
+                    </section>
+                    <section class="card">
+                        <h3>Quick Filters</h3>
+                        <div class="ql" id="qf">
+                            <button data-s="Occupied"><span style="color:var(--red)">⌂</span>Occupied Units</button>
+                            <button data-s="Available"><span>⌂</span>Available Units</button>
+                            <button data-s="Reserved"><span style="color:var(--purple)">◔</span>Reserved Units</button>
+                            <button data-s="Maintenance"><span style="color:var(--orange)">⌂</span>Under
+                                Maintenance</button>
+                        </div>
+                    </section>
+                    <section class="card">
+                        <h3>Maintenance</h3>
+                        <div class="mt"><span class="ib orange">🔧</span>
+                            <div><b id="mCount"></b><small>Next: May 20, 2025</small></div>
+                        </div>
+                        <button type="button" class="btn ghost wide" id="logs">View Maintenance Logs &nbsp;›</button>
+                    </section>
+                    <section class="card help"><span class="hi">🎧</span>
+                        <div><b>Need Help?</b>
+                            <p>Contact the maintenance team for any issues.</p>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="fModal" hidden>
+        <form class="dialog" id="form" novalidate>
+            <h3>Add Physical Units</h3>
+            <p class="muted">Choose a customer-facing room or cottage type, then add the number of individual units staff will manage.</p>
+            <div class="fld"><label for="uType">Room / Cottage Type</label><select id="uType"></select></div>
+            <div class="fld"><label for="uCount">Number of units</label><input id="uCount" type="number" min="1" max="100" value="1"></div>
+            <div class="dlg-btns"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button type="submit" class="btn solid">Add Units</button></div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="rooms.js"></script>
+</body>
+
+</html>

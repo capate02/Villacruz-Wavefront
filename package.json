@@ -1,0 +1,12 @@
+{
+  "name": "wavefront-villacruz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deployment entry point for the Wavefront and Villa Cruz resort application",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "npm --prefix Backend start"
+  }
+}

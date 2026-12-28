@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title> Wavefront & Villacruz | Admin </title>
+        <link rel="icon" type="image/png" href="../images/logo.png">
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+        <link rel="stylesheet" href="sidebar.css">
+        <link rel="stylesheet" href="rooms-categories.css">
+      <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+    <body data-page="rooms-categories">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <img src="../Images/logo.png" alt="Wavefront Beach Resort & Villacruz Nature's Resort">
+            </div>
+
+            <div class="user">
+                <div class="avatar">JD</div>
+                <div><b>Administrator</b><small>Administrator</small><em><i></i>Online</em></div>
+            </div>
+
+            <nav class="menu" id="menu">
+                <a href="dashboard.html" class="item" data-page="dashboard">
+                    <span class="ic">🏠</span><span class="tx">Dashboard</span>
+                </a>
+
+                <div class="group">
+                    <button type="button" class="item toggle" aria-expanded="false">
+                        <span class="ic">📅</span><span class="tx">Reservations</span><span class="chev">⌄</span>
+                    </button>
+                    <div class="submenu">
+                        <a href="reservations.html" class="sub-item" data-page="reservations"><i></i>All
+                            Reservations</a>
+                        <a href="reservation.html" class="sub-item" data-page="new-reservation"><i></i>New
+                            Reservation</a>
+                        <a href="calendar.html" class="sub-item" data-page="calendar"><i></i>Calendar View</a>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <button type="button" class="item toggle" aria-expanded="false">
+                        <span class="ic">🛏️</span><span class="tx">Rooms &amp; Cottages</span><span
+                            class="chev">⌄</span>
+                    </button>
+                    <div class="submenu">
+                        <a href="rooms.html" class="sub-item" data-page="rooms"><i></i>All Rooms &amp; Cottages</a>
+                        <a href="room-add.html" class="sub-item" data-page="rooms-add"><i></i>Add Room / Cottage</a>
+                        <a href="rooms-categories.html" class="sub-item" data-page="rooms-categories"><i></i>Room
+                            Categories</a>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <button type="button" class="item toggle" aria-expanded="false">
+                        <span class="ic">💳</span><span class="tx">Payments</span><span class="chev">⌄</span>
+                    </button>
+                    <div class="submenu">
+                        <a href="payments.html" class="sub-item" data-page="payments"><i></i>All Payments</a>
+                        <a href="payments-verify.html" class="sub-item" data-page="payments-verify"><i></i>Verify
+                            Payments</a>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <button type="button" class="item toggle" aria-expanded="false">
+                        <span class="ic">👥</span><span class="tx">Customers</span><span class="chev">⌄</span>
+                    </button>
+                    <div class="submenu">
+                        <a href="customers.html" class="sub-item" data-page="customers"><i></i>All Customers</a>
+                        <a href="customer-add.html" class="sub-item" data-page="customers-add"><i></i>Add Customer</a>
+                    </div>
+                </div>
+
+                <a href="staff.html" class="item" data-page="staff"><span class="ic">🧑‍💼</span><span class="tx">Staff
+                        Accounts</span></a>
+                <a href="reports.html" class="item" data-page="reports"><span class="ic">📊</span><span
+                        class="tx">Reports</span><span class="chev arrow">›</span></a>
+                <a href="settings.html" class="item" data-page="settings"><span class="ic">⚙️</span><span
+                        class="tx">System Settings</span></a>
+                <a href="audit.html" class="item" data-page="audit"><span class="ic">📋</span><span class="tx">Audit
+                        Logs</span></a>
+            </nav>
+
+            <a href="../login.html" class="logout"><span class="ic">⎋</span><span class="tx">Log Out</span></a>
+
+            <div class="promo">
+                <img src="../Images/sunset.png" alt="">
+                <b>Wavefront and Villacruz Resort</b>
+                <p>Delivering unforgettable experiences.</p>
+            </div>
+        </aside>
+
+        <!-- ===== PAGE ===== -->
+        <div class="shell" id="shell">
+            <header class="topbar">
+                <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+                <h1>
+                    <span>Online Reservation and Management System</span>
+                    <small>Wavefront and Villacruz Resort</small>
+                </h1>
+                <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div>
+                </div>
+                <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+                <div class="profile">
+                    <div class="avatar">JD</div>
+                    <div><b>Administrator</b><small>Administrator</small></div> ⌄
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="head">
+                    <div>
+                        <h2>Room Categories</h2>
+                        <div class="crumbs"><a href="rooms.html">🏠 Rooms &amp; Cottages</a><span>›</span><b>Room
+                                Categories</b></div>
+                        <p>Manage room and cottage categories used in the resort.</p>
+                    </div>
+                    <button type="button" class="btn solid" id="addCat">＋ &nbsp;Add Category</button>
+                </div>
+
+                <div class="layout">
+                    <!-- LEFT -->
+                    <div class="main">
+                        <section class="stats" id="stats"></section>
+
+                        <section class="card list">
+                            <div class="toolbar">
+                                <div class="search"><span>🔍</span><input id="search" type="search"
+                                        placeholder="Search categories..." autocomplete="off"></div>
+                                <select id="statusFilter" aria-label="Filter by status">
+                                    <option value="all">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                                <button type="button" class="btn ghost sm" id="filterBtn">⛉ &nbsp;Filter</button>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Category Name</th>
+                                            <th>Description</th>
+                                            <th class="c">Rooms/Cottages</th>
+                                            <th class="c">Status</th>
+                                            <th class="c">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rows"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="table-foot">
+                                <small id="showing"></small>
+                                <div class="pager" id="pager"></div>
+                            </div>
+                        </section>
+
+                        <section class="about">
+                            <span class="i">ⓘ</span>
+                            <div>
+                                <b>About Room Categories</b>
+                                <p>Room categories help you organize rooms and cottages by type or class. This will be
+                                    used during room setup and reservation process.</p>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- RIGHT -->
+                    <aside class="side">
+                        <section class="card">
+                            <h3>Category Overview</h3>
+                            <div class="ov">
+                                <div class="donut" id="donut"></div>
+                                <ul class="legend" id="legend"></ul>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <div class="rh">
+                                <h3>Recent Activity</h3><a href="#" id="viewAll">View All</a>
+                            </div>
+                            <ul class="activity" id="activity"></ul>
+                        </section>
+                    </aside>
+                </div>
+            </main>
+        </div>
+
+        <!-- Add / Edit modal -->
+        <div class="modal" id="modal" hidden>
+            <form class="dialog" id="catForm" novalidate>
+                <h3 id="modalTitle">Add Category</h3>
+                <div class="fld"><label for="cName">Category Name <i>*</i></label><input id="cName" type="text"
+                        placeholder="e.g. Premium Suite" autocomplete="off"></div>
+                <div class="fld"><label for="cDesc">Description</label><textarea id="cDesc" rows="3"
+                        placeholder="Short description of this category..."></textarea></div>
+                <div class="fld"><label for="cStatus">Status</label>
+                    <select id="cStatus">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="dlg-btns">
+                    <button type="button" class="btn ghost" id="cCancel">Cancel</button>
+                    <button type="submit" class="btn solid">Save Category</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="toast" id="toast" role="status"></div>
+        <script src="sidebar.js"></script>
+        <script src="rooms-categories.js"></script>
+    </body>
+
+    </html>

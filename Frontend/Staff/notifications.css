@@ -1,0 +1,170 @@
+.grow {
+    flex: 1;
+}
+
+.nl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 16px;
+    align-items: start;
+}
+
+.list li {
+    display: grid;
+    grid-template-columns: 14px 48px 1fr auto 18px;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.list li:hover {
+    background: #fafcfb;
+}
+
+.list li.unread {
+    background: #f3f7fe;
+}
+
+.list li.sel {
+    background: #e8f0fe;
+}
+
+.list .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cfd4dc;
+}
+
+.list li.unread .dot {
+    background: var(--blue);
+}
+
+.list .ib {
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+}
+
+.list b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--navy);
+}
+
+.list p {
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.list time {
+    text-align: right;
+    font-size: 12px;
+    color: var(--navy);
+    line-height: 1.5;
+}
+
+.list time small {
+    display: block;
+}
+
+.list .go {
+    color: var(--muted);
+}
+
+.detail {
+    position: sticky;
+    top: 92px;
+}
+
+.detail .dh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detail .x {
+    background: none;
+    border: 0;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--navy);
+}
+
+.detail .hd {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.detail .hd .ib {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+}
+
+.detail .hd b {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.detail .hd p {
+    margin-top: 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.detail .when {
+    margin: 16px 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--navy);
+}
+
+.detail h4 {
+    margin: 4px 0 14px;
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.detail .acts2 {
+    display: grid;
+    gap: 10px;
+}
+
+.detail .acts2 .btn {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.detail .acts2 a.btn {
+    text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+    .nl {
+        grid-template-columns: 1fr;
+    }
+
+    .detail {
+        position: static;
+    }
+
+    .list li {
+        grid-template-columns: 14px 44px 1fr 18px;
+    }
+
+    .list time {
+        display: none;
+    }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Admin </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="reservations.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="reservations">
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1>
+                <span>Online Reservation and Management System</span>
+                <small>Wavefront and Villacruz Resort</small>
+            </h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div></div>
+            <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <div><b>Administrator</b><small>Administrator</small></div> ⌄
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="head">
+                <h2>All Reservations</h2>
+                <div class="crumbs"><a href="dashboard.html">🏠 Dashboard</a><span>›</span><b>All Reservations</b></div>
+            </div>
+
+            <section class="stats reservation-stats" id="stats" aria-label="Reservation summary"></section>
+
+            <section class="card reservation-list">
+                <div class="reservation-heading">
+                    <div>
+                        <h3>Reservations</h3>
+                        <p>Manage room and cottage reservations and availability.</p>
+                    </div>
+                    <div class="heading-actions">
+                        <button type="button" class="btn ghost green" id="exportBtn">⭳ &nbsp;Export CSV</button>
+                        <a class="btn solid" href="reservation.html">＋ &nbsp;New Reservation</a>
+                    </div>
+                </div>
+
+                <div class="toolbar reservation-filters">
+                    <div class="search"><span>🔍</span><input id="search" type="search"
+                            placeholder="Search reservation ID, guest, or room..." autocomplete="off"></div>
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All Statuses</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <select id="resortFilter" aria-label="Filter by resort">
+                        <option value="all">All Resorts</option>
+                        <option value="wavefront">Wavefront Beach Resort</option>
+                        <option value="villa">Villa Cruz Nature's Resort</option>
+                    </select>
+                    <input id="fromDate" type="date" aria-label="Check-in from">
+                    <input id="toDate" type="date" aria-label="Check-in to">
+                    <button type="button" class="btn ghost" id="clearFilters">Clear</button>
+                </div>
+
+                <div class="table-wrap reservation-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reservation ID</th>
+                                <th>Guest</th>
+                                <th>Resort</th>
+                                <th>Room / Cottage</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th class="c">Guests</th>
+                                <th>Reservation Total</th>
+                                <th>Payment</th>
+                                <th class="c">Reservation Status</th>
+                                <th class="c">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-foot">
+                    <small id="showing"></small>
+                    <div class="pager" id="pager" aria-label="Reservation pages"></div>
+                </div>
+            </section>
+
+            <p class="notice">ⓘ &nbsp;Pending and confirmed reservations hold room or cottage availability for the selected dates. Payment may be pending, a deposit, or paid in full.</p>
+        </main>
+    </div>
+
+    <div class="modal reservation-modal" id="detailsModal" hidden>
+        <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+            <h3 id="detailsTitle">Reservation Details</h3>
+            <dl class="kv" id="detailsBody"></dl>
+            <div class="dlg-btns"><button type="button" class="btn solid" id="closeDetails">Close</button></div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="reservations.js"></script>
+</body>
+
+</html>

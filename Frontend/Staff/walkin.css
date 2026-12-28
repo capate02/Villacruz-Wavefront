@@ -1,0 +1,103 @@
+.wl {
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.reg h3 {
+    margin-bottom: 14px;
+}
+
+.reg h4 {
+    margin: 18px 0 10px;
+    font-size: 12.5px;
+    color: var(--g2);
+}
+
+.reg .fld {
+    margin-bottom: 10px;
+}
+
+.radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-height: 42px;
+    height: auto;
+    align-items: center;
+    font-size: 12px;
+}
+
+.radios label {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.radios input {
+    width: auto;
+    height: auto;
+    accent-color: var(--green);
+}
+
+.rate {
+    max-width: 190px;
+}
+
+.reg .two-f:last-child {
+    margin-top: 16px;
+}
+
+.lh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 18px 20px;
+}
+
+.lh .toolbar {
+    flex: 1;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+}
+
+.lh .search {
+    flex: 1 1 200px;
+    max-width: 330px;
+}
+
+table {
+    min-width: 980px;
+}
+
+.deco {
+    margin-left: auto;
+    font-size: 42px;
+}
+
+.banner ul {
+    margin-top: 6px;
+}
+
+@media (max-width: 1250px) {
+    .wl {
+        grid-template-columns: 1fr;
+    }
+
+    .lh .toolbar {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 900px) {
+    .shell {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Staff </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="bookings.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="reservations">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-title="Reservations" data-sub="Hold and manage resort rooms and cottages for future stays.">
+        </header>
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <div class="toolbar">
+                <div class="search"><span>🔍</span><input id="q" type="search"
+                        placeholder="Search by guest name, reservation ID, phone..." autocomplete="off"></div>
+                <select id="fRes" aria-label="Resort">
+                    <option value="all">All Resorts</option>
+                    <option value="0">Wavefront Beach Resort</option>
+                    <option value="1">Villa Cruz Nature's Resort</option>
+                </select>
+                <select id="fSt" aria-label="Status">
+                    <option value="all">All Status</option>
+                    <option>Confirmed</option>
+                    <option>Pending</option>
+                    <option>Cancelled</option>
+                    <option>Completed</option>
+                </select>
+                <input id="fIn" type="date" title="Check-in date" aria-label="Check-in date">
+                <input id="fOut" type="date" title="Check-out date" aria-label="Check-out date">
+                <button type="button" class="btn ghost" id="reset">⟲ &nbsp;Reset</button>
+                <button type="button" class="btn solid" id="add">＋ &nbsp;Book Walk-in</button>
+            </div>
+
+            <section class="card flush">
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reservation ID</th>
+                                <th>Guest Name</th>
+                                <th>Resort</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Guests</th>
+                                <th>Package / Room</th>
+                                <th>Reservation Total</th>
+                                <th>Reservation Status</th>
+                                <th>Stay Status</th>
+                                <th>Payment</th>
+                                <th class="c">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <div class="foot"><small id="showing"></small>
+                    <div class="pager" id="pager"></div><select class="per" id="per"></select>
+                </div>
+            </section>
+
+            <div class="banner">
+                <span class="bi">📅</span>
+                <div><b>Reservation Reminder</b>
+                    <p>Online reservations from both resorts appear here. Use the Walk-in Guests page to check availability and create a front-desk booking.</p>
+                </div>
+                <button type="button" class="btn ghost" id="guide">ⓘ &nbsp;Reservation Guidelines</button>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="vModal" hidden>
+        <div class="dialog">
+            <h3 id="vTitle">Reservation</h3>
+            <dl class="kv" id="vBody"></dl>
+            <div class="dlg-btns"><button type="button" class="btn solid" id="vClose">Close</button></div>
+        </div>
+    </div>
+
+    <div class="modal" id="fModal" hidden>
+        <form class="dialog" id="form" novalidate>
+            <h3>New Reservation</h3>
+            <div class="fld"><label for="bName">Guest Name <i>*</i></label><input id="bName" type="text"
+                    autocomplete="off"></div>
+            <div class="two-f">
+                <div class="fld"><label for="bPhone">Contact Number <i>*</i></label><input id="bPhone" type="tel"
+                        placeholder="+63 9XX XXX XXXX"></div>
+                <div class="fld"><label for="bRes">Resort</label><select id="bRes">
+                        <option value="0">Wavefront Beach Resort</option>
+                        <option value="1">Villa Cruz Nature's Resort</option>
+                    </select></div>
+            </div>
+            <div class="two-f">
+                <div class="fld"><label for="bIn">Check-in <i>*</i></label><input id="bIn" type="date"></div>
+                <div class="fld"><label for="bOut">Check-out <i>*</i></label><input id="bOut" type="date"></div>
+            </div>
+            <div class="two-f">
+                <div class="fld"><label for="bAd">Adults</label><input id="bAd" type="number" min="1" value="2"></div>
+                <div class="fld"><label for="bKd">Kids</label><input id="bKd" type="number" min="0" value="0"></div>
+            </div>
+            <div class="fld"><label for="bRoom">Room / Cottage Type</label><select id="bRoom"></select></div>
+            <div class="two-f">
+                <div class="fld"><label for="bAmt">Reservation Total (PHP) <i>*</i></label><input id="bAmt" type="number" min="0">
+                </div>
+                <div class="fld"><label for="bSt">Reservation Status</label><select id="bSt">
+                        <option>Pending</option>
+                        <option>Confirmed</option>
+                    </select></div>
+            </div>
+            <div class="fld"><label for="bPaid">Deposit / Amount Received (PHP)</label><input id="bPaid" type="number" min="0" value="0"></div>
+            <p class="reservation-form-note">Leave at ₱0 for payment pending. An amount below the reservation total is recorded as a deposit.</p>
+            <div class="dlg-btns"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button
+                    type="submit" class="btn solid">Save Reservation</button></div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="bookings.js"></script>
+</body>
+
+</html>

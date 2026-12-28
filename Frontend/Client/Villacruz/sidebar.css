@@ -1,0 +1,225 @@
+:root {
+    --green: #075c38;
+    --deep: #06452d;
+    --line: #e7ece9;
+    --muted: #657286;
+    --shadow: 0 8px 24px #163d2610
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 245px;
+    background: #fff;
+    border-right: 1px solid var(--line);
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none
+}
+
+.brand {
+    height: 132px;
+    display: grid;
+    place-items: center;
+    padding: 5px 10px 15px
+}
+
+.brand img {
+    max-width: 190px;
+    max-height: 125px;
+    object-fit: contain
+}
+
+.brand-fallback {
+    font: 700 23px 'Playfair Display', serif;
+    color: var(--green);
+    text-align: center
+}
+
+.nav {
+    display: grid;
+    gap: 5px
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: #19233a;
+    font-weight: 600;
+    border-radius: 9px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: var(--green);
+    color: #fff
+}
+
+.nav .icon {
+    font-size: 18px;
+    width: 22px;
+    text-align: center
+}
+
+.nav .logout-link {
+    margin-top: 4px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px
+}
+
+.rewards {
+    margin-top: auto;
+    background: #f2f8f4;
+    border: 1px solid #e5f0e9;
+    padding: 15px;
+    border-radius: 12px
+}
+
+.rewards b {
+    color: var(--green)
+}
+
+.rewards .muted {
+    font-size: 12px
+}
+
+.points {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 8px 0 0;
+    color: var(--green)
+}
+
+.points small {
+    font-size: 14px
+}
+
+.progress {
+    height: 8px;
+    background: #dfe8e2;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 9px 0
+}
+
+.progress i {
+    display: block;
+    width: 68%;
+    height: 100%;
+    background: #0d8a57;
+    border-radius: 8px
+}
+
+.reward-button {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    background: #86500c;
+    color: #fff;
+    padding: 9px;
+    border-radius: 8px;
+    font-weight: 700
+}
+
+.leaf-note {
+    text-align: center;
+    color: var(--green);
+    font: italic 22px 'Playfair Display', serif;
+    padding: 18px 0 3px
+}
+
+.modal,
+dialog,
+.modal-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none
+}
+
+.modal::-webkit-scrollbar,
+dialog::-webkit-scrollbar,
+.modal-scroll::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0
+}
+
+@media(max-width:1100px) {
+    .sidebar {
+        width: 210px
+    }
+}
+
+@media(max-width:760px) {
+    .sidebar {
+        width: 270px;
+        transform: translateX(-105%);
+        transition: .25s;
+        box-shadow: var(--shadow)
+    }
+
+    .sidebar.open {
+        transform: translateX(0)
+    }
+}
+
+/* Black navigation with light text */
+.sidebar {
+  background: #080808;
+  border-right-color: #2b2b2b;
+}
+.brand-fallback { color: #fff; }
+.nav a { color: #f4f4f4; }
+.nav a:hover, .nav a.active { background: #303030; color: #fff; }
+.nav .logout-link { border-top-color: #333; }
+.rewards {
+  background: #171717;
+  border-color: #353535;
+  color: #f5f5f5;
+}
+.rewards b, .points { color: #fff; }
+.rewards .muted { color: #c7c7c7; }
+.progress { background: #414141; }
+.progress i { background: #f2f2f2; }
+.reward-button { background: #f2f2f2; color: #111; }
+.leaf-note { color: #e8e8e8; }
+.rewards .points { color: #fff; }
+.rewards .progress { background: #414141; }
+.rewards .progress i { background: #f2f2f2; }
+.content-photo-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+.content-photo-strip a {
+  display: block;
+  height: 68px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--mint, #eaf5ee);
+}
+.content-photo-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .2s ease;
+}
+.content-photo-strip a:hover img,
+.content-photo-strip a:focus-visible img {
+  transform: scale(1.06);
+}
+@media (max-width: 460px) {
+  .content-photo-strip a { height: 58px; }
+}

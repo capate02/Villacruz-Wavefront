@@ -1,0 +1,46 @@
+table {
+    min-width: 980px;
+}
+
+.pm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.pm .mi {
+    width: 26px;
+    text-align: center;
+    font-size: 18px;
+    color: var(--navy);
+}
+
+.sumkv div {
+    border-bottom: 0;
+    padding: 12px 0;
+}
+
+.sumkv dd {
+    font-weight: 500;
+}
+
+.vr {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 11px 14px;
+    border: 1px solid var(--field);
+    border-radius: 8px;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.card h3 small {
+    font-weight: 400;
+}
+
+.lay {
+    grid-template-columns: minmax(0, 1fr) 280px;
+}

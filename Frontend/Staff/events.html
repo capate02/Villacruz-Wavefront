@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Staff </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="events.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="events">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-icon="🗓️" data-title="Events"
+            data-sub="Manage resort events, activities and special occasions."></header>
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <div class="toolbar">
+                <div class="search"><span>🔍</span><input id="q" type="search"
+                        placeholder="Search event name or type..." autocomplete="off"></div>
+                <select id="fRes" aria-label="Resort">
+                    <option value="all">All Resorts</option>
+                    <option value="0">Wavefront Beach Resort</option>
+                    <option value="1">Villa Cruz Nature's Resort</option>
+                </select>
+                <select id="fTy" aria-label="Type"></select>
+                <select id="fSt" aria-label="Status">
+                    <option value="all">All Status</option>
+                    <option>Upcoming</option>
+                    <option>Ongoing</option>
+                    <option>Planned</option>
+                    <option>Completed</option>
+                </select>
+                <select id="fDt" aria-label="Dates">
+                    <option value="all">All Dates</option>
+                    <option value="week">Next 7 Days</option>
+                    <option value="month">This Month</option>
+                    <option value="future">Future Events</option>
+                </select>
+                <button type="button" class="btn ghost" id="reset">⟲ &nbsp;Reset</button>
+                <button type="button" class="btn solid" id="add">＋ &nbsp;Add Event</button>
+            </div>
+
+            <div class="lay">
+                <section class="card flush">
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Event Name</th>
+                                    <th>Resort</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Recurring</th>
+                                    <th>Status</th>
+                                    <th>Expected Guests</th>
+                                    <th class="c">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="foot"><small id="showing"></small>
+                        <div class="pager" id="pager"></div><select class="per" id="per"></select>
+                    </div>
+                </section>
+
+                <aside class="side">
+                    <section class="card">
+                        <div class="rh">
+                            <h3>Upcoming Events</h3><a href="#" id="viewAll">View All</a>
+                        </div>
+                        <ul class="up" id="upcoming"></ul>
+                    </section>
+                    <section class="card">
+                        <h3>Quick Actions</h3>
+                        <div class="ql"><button id="qaAdd"><span>＋</span>Add New Event<i
+                                    class="go">›</i></button><button id="qaCal"><span>🗓</span>Event Calendar<i
+                                    class="go">›</i></button><a href="bookings.html"><span>📅</span>Event Bookings<i
+                                    class="go">›</i></a><button id="qaTypes"><span>⚑</span>Manage Event Types<i
+                                    class="go">›</i></button><a href="reports.html"><span>📊</span>Event Reports<i
+                                    class="go">›</i></a></div>
+                    </section>
+                    <section class="card help"><span class="hi">🎧</span>
+                        <div><b>Need Help?</b>
+                            <p>Contact the events team for assistance.</p>
+                        </div><button class="btn solid" id="contact">Contact Events Team</button>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="fModal" hidden>
+        <form class="dialog" id="form" novalidate>
+            <h3 id="fTitle">Add Event</h3>
+            <div class="fld"><label for="eName">Event Name <i>*</i></label><input id="eName" type="text"
+                    autocomplete="off"></div>
+            <div class="two-f">
+                <div class="fld"><label for="eRes">Resort</label><select id="eRes">
+                        <option value="0">Wavefront Beach Resort</option>
+                        <option value="1">Villa Cruz Nature's Resort</option>
+                    </select></div>
+                <div class="fld"><label for="eType">Type</label><select id="eType"></select></div>
+            </div>
+            <div class="two-f">
+                <div class="fld"><label for="eDate">Date <i>*</i></label><input id="eDate" type="date"></div>
+                <div class="fld"><label for="eEndDate">End Date</label><input id="eEndDate" type="date"></div>
+            </div>
+            <div class="fld"><label for="eDescription">Customer page description</label><textarea id="eDescription" rows="3" placeholder="Describe this event for guests"></textarea></div>
+            <div class="two-f">
+                <div class="fld"><label for="eRec">Recurring</label><select id="eRec">
+                        <option>One-time</option>
+                        <option>Weekly</option>
+                        <option>Monthly</option>
+                    </select></div>
+            </div>
+            <div class="two-f">
+                <div class="fld"><label for="eStart">Start Time</label><input id="eStart" type="time" value="09:00">
+                </div>
+                <div class="fld"><label for="eEnd">End Time</label><input id="eEnd" type="time" value="17:00"></div>
+            </div>
+            <div class="two-f">
+                <div class="fld"><label for="eMin">Expected Guests (min)</label><input id="eMin" type="number" min="1"
+                        value="50"></div>
+                <div class="fld"><label for="eMax">Expected Guests (max)</label><input id="eMax" type="number" min="1"
+                        value="100"></div>
+            </div>
+            <div class="fld"><label for="eStatus">Status</label><select id="eStatus">
+                    <option>Upcoming</option>
+                    <option>Ongoing</option>
+                    <option>Planned</option>
+                    <option>Completed</option>
+                </select></div>
+            <div class="dlg-btns"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button
+                    type="submit" class="btn solid">Save Event</button></div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="events.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+/* Shared small-screen layout for every administrator page. */
+@media (max-width: 900px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .shell { width: 100%; min-width: 0; margin-left: 0 !important; }
+  .content { min-width: 0; padding: 16px; }
+  .content > * { min-width: 0; max-width: 100%; }
+  .layout, .lay, [class$="-layout"], .cols-main, .page-columns, .dashboard-columns {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .side, .sidebar-panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .toolbar { align-items: stretch; }
+  .toolbar input, .toolbar select, .toolbar button { max-width: 100%; }
+  .table-wrap { max-width: 100%; margin-left: 0; margin-right: 0; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+  .table-wrap table { min-width: 700px; }
+  .modal { padding: 12px; }
+  .dialog { width: min(100%, 560px); max-height: 90dvh; overflow-y: auto; }
+}
+
+@media (max-width: 640px) {
+  .topbar { min-height: 62px; height: auto; gap: 10px; padding: 10px 12px; }
+  .topbar h1 { min-width: 0; }
+  .topbar h1 span { font-size: 15px; line-height: 1.25; }
+  .topbar h1 small { font-size: 11px; }
+  .content { gap: 12px; padding: 12px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px; }
+  .stats > * { min-width: 0; }
+  .card { min-width: 0; padding: 14px; }
+  .card.flush { padding: 0; }
+  .toolbar { gap: 8px; margin-bottom: 10px; }
+  .toolbar > * { flex: 1 1 100%; min-width: 0; }
+  .two-f { grid-template-columns: minmax(0, 1fr); }
+  .table-foot { align-items: flex-start; }
+  .pager { max-width: 100%; flex-wrap: wrap; }
+  .dlg-btns { flex-wrap: wrap; }
+  .dlg-btns > * { flex: 1 1 120px; }
+  .toast { bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100vw - 24px); max-width: 420px; text-align: center; }
+}
+
+@media (max-width: 340px) {
+  .stats { grid-template-columns: minmax(0, 1fr) !important; }
+  .content { padding: 9px; }
+  .card { padding: 11px; }
+}

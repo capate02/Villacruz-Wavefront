@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Wavefront & Villacruz | Admin </title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="dashboard">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="../Images/logo.png" alt="Wavefront Beach Resort & Villacruz Nature's Resort">
+    </div>
+
+    <div class="user">
+      <div class="avatar">JD</div>
+      <div><b>Administrator</b><small>Administrator</small><em><i></i>Online</em></div>
+    </div>
+
+    <nav class="menu" id="menu">
+      <a href="dashboard.html" class="item" data-page="dashboard">
+        <span class="ic">🏠</span><span class="tx">Dashboard</span>
+      </a>
+
+      <div class="group">
+        <button type="button" class="item toggle" aria-expanded="false">
+          <span class="ic">📅</span><span class="tx">Reservations</span><span class="chev">⌄</span>
+        </button>
+        <div class="submenu">
+          <a href="#" class="sub-item" data-page="reservations"><i></i>All Reservations</a>
+          <a href="reservation.html" class="sub-item" data-page="new-reservation"><i></i>New Reservation</a>
+          <a href="calendar.html" class="sub-item" data-page="calendar"><i></i>Calendar View</a>
+        </div>
+      </div>
+
+      <div class="group">
+        <button type="button" class="item toggle" aria-expanded="false">
+          <span class="ic">🛏️</span><span class="tx">Rooms &amp; Cottages</span><span class="chev">⌄</span>
+        </button>
+        <div class="submenu">
+          <a href="rooms.html" class="sub-item" data-page="rooms"><i></i>All Rooms &amp; Cottages</a>
+          <a href="room-add.html" class="sub-item" data-page="rooms-add"><i></i>Add Room / Cottage</a>
+          <a href="#" class="sub-item" data-page="rooms-categories"><i></i>Room Categories</a>
+        </div>
+      </div>
+
+      <div class="group">
+        <button type="button" class="item toggle" aria-expanded="false">
+          <span class="ic">💳</span><span class="tx">Payments</span><span class="chev">⌄</span>
+        </button>
+        <div class="submenu">
+          <a href="payments.html" class="sub-item" data-page="payments"><i></i>All Payments</a>
+          <a href="payment-verify.html" class="sub-item" data-page="payments-verify"><i></i>Verify Payments</a>
+        </div>
+      </div>
+
+      <div class="group">
+        <button type="button" class="item toggle" aria-expanded="false">
+          <span class="ic">👥</span><span class="tx">Customers</span><span class="chev">⌄</span>
+        </button>
+        <div class="submenu">
+          <a href="customers.html" class="sub-item" data-page="customers"><i></i>All Customers</a>
+          <a href="customer-add.html" class="sub-item" data-page="customers-add"><i></i>Add Customer</a>
+        </div>
+      </div>
+
+      <a href="staff.html" class="item" data-page="staff"><span class="ic">🧑‍💼</span><span class="tx">Staff Accounts</span></a>
+      <a href="reports.html" class="item" data-page="reports"><span class="ic">📊</span><span class="tx">Reports</span><span
+          class="chev arrow">›</span></a>
+      <a href="settings.html" class="item" data-page="settings"><span class="ic">⚙️</span><span class="tx">System
+          Settings</span></a>
+      <a href="audit.html" class="item" data-page="audit"><span class="ic">📋</span><span class="tx">Audit Logs</span></a>
+    </nav>
+
+    <a href="../login.html" class="logout"><span class="ic">⎋</span><span class="tx">Log Out</span></a>
+
+    <div class="promo">
+      <img src="../Images/sunset.png" alt="">
+      <b>Wavefront and Villacruz Resort</b>
+      <p>Delivering unforgettable experiences.</p>
+    </div>
+  </aside>
+
+  <div class="shell" id="shell">
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+      <h1>Online Reservation and Management System for<br>Wavefront and Villacruz Resort</h1>
+      <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div>
+      </div>
+      <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+      <div class="profile">
+        <div class="avatar sm">JD</div>
+        <div><b>Administrator</b><small>Administrator</small></div> ⌄
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="grid stats" id="stats"></section>
+
+      <section class="grid r1">
+        <div class="card">
+          <div class="card-head">
+            <h3>Reservation Overview</h3><select>
+              <option>This Month</option>
+              <option>Last Month</option>
+            </select>
+          </div>
+          <div class="revenue"><b>₱ 284,750.00</b><small>Total Revenue</small></div>
+          <div class="chart" id="chart">
+            <div class="tip" id="tip"></div>
+          </div>
+          <div class="legend"><span class="ln g"></span>This Month (May) <span class="ln d"></span>Last Month (Apr)
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Occupancy Overview</h3><select>
+              <option>This Month</option>
+            </select>
+          </div>
+          <div class="donut-row">
+            <div class="donut" id="occDonut">
+              <div><b>72.6%</b><small>Occupancy Rate</small></div>
+            </div>
+            <ul class="dist" id="occList"></ul>
+          </div>
+          <div class="total"><span>Total Rooms/Cottages</span><b>119</b></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Reservations by Source</h3><select>
+              <option>This Month</option>
+            </select>
+          </div>
+          <div class="donut-row">
+            <div class="donut ring" id="srcDonut"></div>
+            <ul class="dist" id="srcList"></ul>
+          </div>
+          <div class="total"><span>Total Reservations</span><b>128</b></div>
+        </div>
+      </section>
+
+      <section class="grid r2">
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent Reservations</h3><a href="#">View All</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reference No.</th>
+                  <th>Guest / Contact</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Unit</th>
+                  <th class="r">Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="table-foot"><small>Showing 1 to 5 of 12 reservations</small><button class="outline">View All
+              Reservations</button></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Today's Activity</h3><a href="#">View All</a>
+          </div>
+          <ul class="activity" id="activity"></ul>
+        </div>
+      </section>
+
+      <section class="grid quick" id="quick"></section>
+    </main>
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

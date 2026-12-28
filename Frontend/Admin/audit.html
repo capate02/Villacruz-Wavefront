@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Admin </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="audit.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="audit">
+
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1><span>Audit Logs</span><small>Track all system activities and changes.</small></h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div><span class="dd">⌄</span>
+            </div>
+            <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <div><b>Administrator</b><small>Administrator</small></div> ⌄
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <section class="card list">
+                <div class="toolbar">
+                    <select id="range" class="rg" aria-label="Date range">
+                        <option value="week">May 10, 2025 - May 17, 2025</option>
+                        <option value="today">Today (May 17, 2025)</option>
+                        <option value="month">Last 30 Days</option>
+                        <option value="all">All Time</option>
+                    </select>
+                    <select id="userF" aria-label="User"></select>
+                    <select id="actF" aria-label="Action"></select>
+                    <select id="modF" aria-label="Module"></select>
+                    <div class="search"><span>🔍</span><input id="search" type="search" placeholder="Search logs..."
+                            autocomplete="off"></div>
+                    <button type="button" class="btn ghost" id="filterBtn">⛉ &nbsp;Filter</button>
+                    <button type="button" class="btn ghost green" id="export">⭳ &nbsp;Export</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="c">No.</th>
+                                <th class="sort" data-k="ts">Date &amp; Time <i>⇅</i></th>
+                                <th class="sort" data-k="user">User <i>⇅</i></th>
+                                <th class="sort" data-k="action">Action <i>⇅</i></th>
+                                <th class="sort" data-k="module">Module <i>⇅</i></th>
+                                <th>Description</th>
+                                <th>IP Address</th>
+                                <th class="c"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <div class="table-foot"><small id="showing"></small>
+                    <div class="pager" id="pager"></div>
+                </div>
+            </section>
+
+            <p class="notice">ⓘ &nbsp;Audit logs are immutable and cannot be modified or deleted.</p>
+        </main>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+        <div class="dialog">
+            <h3>Log Details</h3>
+            <dl class="kv" id="mBody"></dl>
+            <div class="dlg-btns"><button type="button" class="btn solid" id="mClose">Close</button></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="audit.js"></script>
+</body>
+
+</html>

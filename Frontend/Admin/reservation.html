@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Admin </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="reservation.css">
+    <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="new-reservation">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <img src="../Images/logo.png" alt="Wavefront Beach Resort & Villacruz Nature's Resort">
+        </div>
+
+        <div class="user">
+            <div class="avatar">JD</div>
+            <div><b>Administrator</b><small>Administrator</small><em><i></i>Online</em></div>
+        </div>
+
+        <nav class="menu" id="menu">
+            <a href="dashboard.html" class="item" data-page="dashboard">
+                <span class="ic">🏠</span><span class="tx">Dashboard</span>
+            </a>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">📅</span><span class="tx">Reservations</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="reservations.html" class="sub-item" data-page="reservations"><i></i>All Reservations</a>
+                    <a href="reservation.html" class="sub-item" data-page="new-reservation"><i></i>New Reservation</a>
+                    <a href="calendar.html" class="sub-item" data-page="calendar"><i></i>Calendar View</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">🛏️</span><span class="tx">Rooms &amp; Cottages</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="rooms.html" class="sub-item" data-page="rooms"><i></i>All Rooms &amp; Cottages</a>
+                    <a href="room-add.html" class="sub-item" data-page="rooms-add"><i></i>Add Room / Cottage</a>
+                    <a href="rooms-categories.html" class="sub-item" data-page="rooms-categories"><i></i>Room Categories</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">💳</span><span class="tx">Payments</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="payments.html" class="sub-item" data-page="payments"><i></i>All Payments</a>
+                    <a href="payment-verify.html" class="sub-item" data-page="payments-verify"><i></i>Verify Payments</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">👥</span><span class="tx">Customers</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="customers.html" class="sub-item" data-page="customers"><i></i>All Customers</a>
+                    <a href="customer-add.html" class="sub-item" data-page="customers-add"><i></i>Add Customer</a>
+                </div>
+            </div>
+
+            <a href="staff.html" class="item" data-page="staff"><span class="ic">🧑‍💼</span><span class="tx">Staff Accounts</span></a>
+            <a href="reports.html" class="item" data-page="reports"><span class="ic">📊</span><span class="tx">Reports</span><span class="chev arrow">›</span></a>
+            <a href="settings.html" class="item" data-page="settings"><span class="ic">⚙️</span><span class="tx">System Settings</span></a>
+            <a href="audit.html" class="item" data-page="audit"><span class="ic">📋</span><span class="tx">Audit Logs</span></a>
+        </nav>
+
+        <a href="../login.html" class="logout"><span class="ic">⎋</span><span class="tx">Log Out</span></a>
+
+        <div class="promo">
+            <img src="../Images/sunset.png" alt="">
+            <b>Wavefront and Villacruz Resort</b>
+            <p>Delivering unforgettable experiences.</p>
+        </div>
+    </aside>
+
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1>
+                <span>Online Reservation and Management System</span>
+                <small>Wavefront and Villacruz Resort</small>
+            </h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div>
+            </div>
+            <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+            <div class="profile">
+                <div class="avatar sm">JD</div>
+                <div><b>Administrator</b><small>Administrator</small></div> ⌄
+            </div>
+        </header>
+
+        <div class="crumbs"><a href="dashboard.html">🏠</a> <a href="reservations.html">Reservations</a> <span>›</span> <b>New
+                Reservation</b></div>
+
+        <main class="content">
+            <div class="page">
+
+                <!-- LEFT / MAIN -->
+                <div class="main">
+                    <div class="two">
+
+                        <!-- Guest Information -->
+                        <section class="card">
+                            <div class="ct">
+                                <div class="ico green">👤</div>
+                                <div>
+                                    <h3>Guest Information</h3>
+                                    <p>Enter the guest details for this reservation.</p>
+                                </div>
+                            </div>
+
+                            <div class="row c2">
+                                <div class="fld"><label for="guestType">Guest Type</label>
+                                    <select id="guestType">
+                                        <option>Walk-in</option>
+                                        <option>Online</option>
+                                        <option>Phone Reservation</option>
+                                    </select>
+                                </div>
+                                <div class="fld"><label for="rName">Full Name <i>*</i></label>
+                                    <input id="rName" type="text" autocomplete="off">
+                                </div>
+                            </div>
+
+                            <div class="row c2">
+                                <div class="fld"><label for="rEmail">Email Address</label>
+                                    <input id="rEmail" type="email">
+                                </div>
+                                <div class="fld"><label for="rPhone">Phone Number <i>*</i></label>
+                                    <input id="rPhone" type="tel">
+                                </div>
+                            </div>
+
+                            <div class="fld"><label for="rAddress">Address</label>
+                                <input id="rAddress" type="text">
+                            </div>
+
+                            <div class="fld"><label for="custSearch">Select Existing Customer
+                                    <span>(Optional)</span></label>
+                                <input id="custSearch" list="customers" placeholder="Search customer..."
+                                    autocomplete="off">
+                                <datalist id="customers"></datalist>
+                            </div>
+
+                            <button type="button" class="soft" id="addCust">＋ &nbsp;Add New Customer</button>
+                        </section>
+
+                        <!-- Reservation Details -->
+                        <section class="card">
+                            <div class="ct">
+                                <div class="ico green">📅</div>
+                                <div>
+                                    <h3>Reservation Details</h3>
+                                    <p>Specify the dates and other reservation details.</p>
+                                </div>
+                            </div>
+
+                            <div class="row c2">
+                                <div class="fld"><label for="inDate">Check-in Date <i>*</i></label>
+                                    <div class="with-ic"><span>📅</span><input id="inDate" type="date"></div>
+                                </div>
+                                <div class="fld"><label for="outDate">Check-out Date <i>*</i></label>
+                                    <div class="with-ic"><span>📅</span><input id="outDate" type="date"></div>
+                                </div>
+                            </div>
+
+                            <div class="row c3">
+                                <div class="fld"><label for="nights">Nights</label><input id="nights" type="text"
+                                        readonly class="ro"></div>
+                                <div class="fld"><label for="adults">Adults <i>*</i></label><select
+                                        id="adults"></select></div>
+                                <div class="fld"><label for="children">Children</label><select id="children"></select>
+                                </div>
+                            </div>
+
+                            <div class="fld"><label for="purpose">Purpose of Visit</label>
+                                <select id="purpose">
+                                    <option>Leisure / Vacation</option>
+                                    <option>Family Gathering</option>
+                                    <option>Event / Celebration</option>
+                                    <option>Business</option>
+                                    <option>Others</option>
+                                </select>
+                            </div>
+
+                            <div class="fld"><label for="requests">Special Requests <span>(Optional)</span></label>
+                                <textarea id="requests" rows="3">Near beach, extra towel</textarea>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Select Rooms -->
+                    <section class="card">
+                        <div class="ct between">
+                            <div class="ct-in">
+                                <div class="ico green">🛏️</div>
+                                <div>
+                                    <h3>Select Rooms / Cottages</h3>
+                                    <p>Choose room(s) or cottage(s) for this reservation.</p>
+                                </div>
+                            </div>
+                            <button type="button" class="outline" id="checkAvail">▦ &nbsp;Check Availability</button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="rooms">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Unit</th>
+                                        <th>Capacity</th>
+                                        <th>Rate / Night</th>
+                                        <th>Available</th>
+                                        <th class="c">Select</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="roomRows"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="chosen">
+                            <b>Selected Units (<span id="selCount">0</span>)</b>
+                            <div class="chips" id="chips"></div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- RIGHT / SIDE -->
+                <div class="side">
+                    <section class="card">
+                        <div class="ct">
+                            <div class="ico green sm">📅</div>
+                            <div>
+                                <h3>Reservation Summary</h3>
+                            </div>
+                        </div>
+                        <div class="kv"><span>Check-in</span><b id="sIn"></b></div>
+                        <div class="kv"><span>Check-out</span><b id="sOut"></b></div>
+                        <div class="kv"><span>Nights</span><b id="sNights"></b></div>
+                        <div class="kv"><span>Guests</span><b id="sGuests"></b></div>
+                    </section>
+
+                    <section class="card">
+                        <div class="ct between">
+                            <div class="ct-in">
+                                <div class="ico green sm">🏨</div>
+                                <div>
+                                    <h3>Selected Units</h3>
+                                </div>
+                            </div>
+                            <span class="tag" id="unitTag">0 Units</span>
+                        </div>
+                        <ul class="units" id="unitList"></ul>
+
+                        <div class="kv"><span>Subtotal</span><b id="sSub"></b></div>
+                        <div class="kv disc"><span>Discount</span><input id="discount" type="number" min="0" step="0.01"
+                                placeholder="0.00"><b id="sDisc"></b></div>
+                        <div class="kv"><span>Tax (12%)</span><b id="sTax"></b></div>
+                        <div class="kv total"><span>Total Amount</span><b id="sTotal"></b></div>
+                    </section>
+
+                    <section class="card">
+                        <div class="ct">
+                            <div class="ico green sm">💳</div>
+                            <div>
+                                <h3>Payment Information</h3>
+                            </div>
+                        </div>
+                        <div class="fld"><label for="payMethod">Payment Method</label>
+                            <select id="payMethod">
+                                <option value="">Select if paying now</option>
+                                <option>Cash</option>
+                                <option>GCash</option>
+                                <option>Maya</option>
+                                <option>Bank Transfer</option>
+                                <option>Credit / Debit Card</option>
+                            </select>
+                        </div>
+                        <div class="fld"><label for="paid">Deposit / Amount Received</label>
+                            <div class="with-ic"><span>₱</span><input id="paid" type="number" min="0" step="0.01"
+                                    placeholder="0.00"></div>
+                        </div>
+                        <small class="payment-hint">Leave at ₱0 for payment pending. A partial amount is recorded as a deposit.</small>
+                        <div class="fld"><label for="ref">Reference / OR No. <span>(Optional)</span></label>
+                            <input id="ref" type="text" placeholder="Enter reference number">
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div class="actionbar">
+                <p class="notice">ⓘ &nbsp;After confirming the reservation, an email and SMS confirmation will be sent
+                    to the guest.</p>
+                <button type="button" class="btn ghost" id="cancel">Cancel</button>
+                <button type="button" class="btn ghost" id="draft">Save as Pending</button>
+                <button type="button" class="btn solid" id="confirm">📅 &nbsp;Confirm Reservation</button>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="reservation.js"></script>
+</body>
+
+</html>

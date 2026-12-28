@@ -1,0 +1,72 @@
+table {
+    min-width: 940px;
+}
+
+.an {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+    font-size: 12.5px;
+}
+
+.an .tile {
+    width: 62px;
+    height: 50px;
+    font-size: 22px;
+}
+
+.cats li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 6px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.cats li:hover,
+.cats li.on {
+    background: var(--gbg);
+}
+
+.cats li span:nth-child(2) {
+    flex: 1;
+}
+
+.cats li b {
+    font-weight: 600;
+}
+
+.cats .ci {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.tot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.tot b {
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.leg li b {
+    font-weight: 600;
+}
+
+.lay {
+    grid-template-columns: minmax(0, 1fr) 270px;
+}

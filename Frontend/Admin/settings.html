@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Admin </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="settings">
+
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1><span>System Settings</span><small>Manage general settings and preferences for the system.</small></h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div><span class="dd">⌄</span>
+            </div>
+            <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <div><b>Administrator</b><small>Administrator</small></div> ⌄
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="sg">
+                <aside class="card smenu">
+                    <h3>Settings Menu</h3>
+                    <ul id="smenu"></ul>
+                </aside>
+
+                <div class="panel">
+                    <div class="ph">
+                        <div>
+                            <h3>General Settings</h3>
+                            <p>Update the general settings and preferences of the system.</p>
+                        </div>
+                        <button type="button" class="btn solid" id="save">🗎 &nbsp;Save Changes</button>
+                    </div>
+
+                    <div class="g2">
+                        <section class="card sec">
+                            <h4>Site Information</h4>
+                            <div class="fld"><label for="sysName">System Name</label><input id="sysName" type="text">
+                            </div>
+                            <div class="fld"><label for="sysShort">System Short Name</label><input id="sysShort"
+                                    type="text"></div>
+                            <div class="fld"><label for="tz">Default Timezone</label><select id="tz"></select></div>
+                            <div class="fld"><label for="dateFmt">Date Format</label><select id="dateFmt"></select>
+                            </div>
+                            <div class="fld"><label for="timeFmt">Time Format</label><select id="timeFmt"></select>
+                            </div>
+                        </section>
+
+                        <section class="card sec">
+                            <h4>Theme Settings</h4>
+                            <div class="tw">
+                                <div>
+                                    <div class="fld"><label for="pColor">Primary Color</label>
+                                        <div class="color"><input type="color" id="pPick"><input id="pColor" type="text"
+                                                maxlength="7"></div>
+                                    </div>
+                                    <div class="fld"><label for="sColor">Secondary Color</label>
+                                        <div class="color"><input type="color" id="sPick"><input id="sColor" type="text"
+                                                maxlength="7"></div>
+                                    </div>
+                                    <div class="fld"><label for="sbTheme">Sidebar Theme</label><select id="sbTheme">
+                                            <option>Dark Green</option>
+                                            <option>Light</option>
+                                            <option>Dark</option>
+                                        </select></div>
+                                    <div class="fld"><label for="layout">Layout Style</label><select id="layout">
+                                            <option>Light</option>
+                                            <option>Dark</option>
+                                        </select></div>
+                                </div>
+                                <div class="prev"><small>System Preview</small>
+                                    <div class="pv">
+                                        <div class="pv-s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                                        <div class="pv-m">
+                                            <div class="pv-line"></div>
+                                            <div class="pv-line s"></div>
+                                            <div class="pv-acc"></div>
+                                            <div class="pv-line"></div>
+                                            <div class="pv-line s"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card sec">
+                            <h4>Session Settings</h4>
+                            <div class="fld"><label for="timeout">Session Timeout (Minutes)</label><input id="timeout"
+                                    type="number" min="5" max="1440"><small>Set the duration before user session
+                                    expires.</small></div>
+                            <div class="fld"><label for="remember">Remember Me Duration (Days)</label><input
+                                    id="remember" type="number" min="1" max="90"><small>Set how long the system
+                                    remembers the user.</small></div>
+                        </section>
+
+                        <section class="card sec">
+                            <h4>Currency Settings</h4>
+                            <div class="tw">
+                                <div>
+                                    <div class="fld"><label for="cur">Default Currency</label><select id="cur"></select>
+                                    </div>
+                                    <div class="fld"><label for="sym">Currency Symbol</label><input id="sym" type="text"
+                                            maxlength="3"></div>
+                                    <div class="fld"><label for="pos">Currency Position</label><select
+                                            id="pos"></select></div>
+                                </div>
+                                <div class="prev cp"><small>Preview</small><b id="curPrev"></b><span
+                                        id="curWords"></span></div>
+                            </div>
+                        </section>
+
+                        <section class="card sec">
+                            <h4>System Logo</h4>
+                            <div class="lg">
+                                <div class="lbox" id="lbox"><img id="logoImg" src="../Images/logo.png"
+                                        alt="System logo"><span id="noLogo" hidden>No logo</span></div>
+                                <div class="lnote"><small>Recommended size:<br>350 x 100 px</small><small>File type:
+                                        PNG, JPG<br>Max file size: 2MB</small></div>
+                            </div>
+                            <div class="lbtn"><button type="button" class="btn ghost green sm" id="logoChange">⭱
+                                    &nbsp;Change Logo</button>
+                                <button type="button" class="btn ghost sm rm" id="logoRemove">Remove</button><input
+                                    type="file" id="logoFile" accept="image/png,image/jpeg" hidden>
+                            </div>
+                        </section>
+
+                        <section class="card sec">
+                            <h4>Other Preferences</h4>
+                            <div class="op">
+                                <div class="tgl">
+                                    <div><b>Enable Maintenance Mode</b><small>Turn on to disable access for normal
+                                            users.</small></div><label class="sw"><input type="checkbox"
+                                            id="tMaint"><span></span></label>
+                                </div>
+                                <div class="tgl">
+                                    <div><b>Allow Online Registration</b><small>Allow customers to register an
+                                            account.</small></div><label class="sw"><input type="checkbox"
+                                            id="tReg"><span></span></label>
+                                </div>
+                                <div class="tgl">
+                                    <div><b>Enable Email Notifications</b><small>Send system notifications via
+                                            email.</small></div><label class="sw"><input type="checkbox"
+                                            id="tEmail"><span></span></label>
+                                </div>
+                                <div class="tgl">
+                                    <div><b>Enable SMS Notifications</b><small>Send system notifications via
+                                            SMS.</small></div><label class="sw"><input type="checkbox"
+                                            id="tSms"><span></span></label>
+                                </div>
+                            </div>
+                            <div class="mc"><b>Maintenance Mode</b>
+                                <div class="mi">🛠️</div>
+                                <p id="maintText"></p><button type="button" class="btn ghost sm" id="maintBtn"></button>
+                            </div>
+                        </section>
+                    </div>
+
+                    <p class="notice">ⓘ &nbsp;Changes made in system settings will be applied across the entire system.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="settings.js"></script>
+</body>
+
+</html>

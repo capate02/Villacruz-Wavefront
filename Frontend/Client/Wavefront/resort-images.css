@@ -1,0 +1,136 @@
+/* New property photos uploaded on Dec 11, 2026; these selectors load only in Wavefront. */
+.hero { background-position: center, center 54%; }
+body[data-page="dashboard"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .92) 0%, rgba(0, 17, 9, .65) 36%, rgba(0, 0, 0, .04) 100%), url("../../Images/Wavefront/12.jpg");
+}
+body[data-page="reservation"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .82), rgba(0, 0, 0, .08)), url("../../Images/Wavefront/1.jpg");
+}
+body[data-page="reservations"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .82), rgba(0, 0, 0, .08)), url("../../Images/Wavefront/3.jpg");
+}
+body[data-page="information"] .hero,
+body[data-page="gallery"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .82), rgba(0, 0, 0, .08)), url("../../Images/Wavefront/2.jpg");
+}
+body[data-page="amenities"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .86), rgba(0, 0, 0, .08)), url("../../Images/Wavefront/big cottages.jpg");
+}
+body[data-page="activities"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .8), rgba(0, 0, 0, .08)), url("../../Images/Wavefront/rides.jpg");
+}
+body[data-page="events"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .82), rgba(0, 0, 0, .08)), url("../../Images/Wavefront/weeding ven.jpg");
+}
+body[data-page="offers"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .82), rgba(0, 0, 0, .08)), url("../../Images/Wavefront/night view.jpg");
+}
+body[data-page="reviews"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .84), rgba(0, 0, 0, .08)), url("../../Images/Wavefront/sea side.jpg");
+}
+body[data-page="profile"] .hero {
+  background-image: linear-gradient(90deg, rgba(0, 15, 8, .86), rgba(0, 0, 0, .08)), url("../../Images/Wavefront/night front gate view.jpg");
+}
+
+.photo,
+.gallery-tile {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/4.jpg");
+  background-size: cover;
+}
+.photo[data-photo-label*="small cottage"],
+.gallery-tile[data-category="rooms"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/small cottages.jpg");
+}
+.photo[data-photo-label*="gazebo"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/gazebo cottage.jpg");
+}
+.photo[data-photo-label*="big cottage"],
+.photo[data-photo-label*="family cottage"],
+.photo[data-photo-label*="family stay"],
+.gallery-tile[data-name*="cottage"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/big cottages.jpg");
+}
+.photo[data-photo-label*="function hall"],
+.photo[data-photo-label*="function"],
+.photo[data-photo-label*="venue"],
+.photo[data-photo-label*="event"],
+.gallery-tile[data-category="events"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/hall.jpg");
+}
+.photo[data-photo-label*="wedding"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/weeding ven.jpg");
+}
+.photo[data-photo-label*="party"],
+.photo[data-photo-label*="celebration"],
+.photo[data-photo-label*="birthday"],
+.photo[data-photo-label*="team building"],
+.gallery-tile[data-category="activities"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/beach party.jpg");
+}
+.photo[data-photo-label*="summer party"],
+.photo[data-photo-label*="party dance"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/beach party1.jpg");
+}
+.photo[data-photo-label*="summer beach party"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/beachparty.jpg");
+}
+.photo[data-photo-label*="bonfire"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/sea side.jpg");
+}
+.photo[data-photo-label*="night"],
+.gallery-tile[data-name*="night"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/drone view night view.jpg");
+}
+.photo[data-photo-label*="night party"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/party night.jpg");
+}
+.photo[data-photo-label*="gate"],
+.photo[data-photo-label*="entrance"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/main front hal.jpg");
+}
+.photo[data-photo-label*="villa"],
+.photo[data-photo-label*="room"]:not([data-photo-label*="function hall"]),
+.photo[data-photo-label*="facility"],
+.photo[data-photo-label*="popular"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/front view.jpg");
+}
+.photo[data-photo-label*="tour"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/main front hal.jpg");
+}
+.photo[data-photo-label*="romantic"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/weeding ven.jpg");
+}
+.photo[data-photo-label*="small cottage"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/small cottage.jpg");
+}
+.photo[data-photo-label*="big cottage"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/big coattage.jpg");
+}
+.photo[data-photo-label*="gazebo room"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/gazebo room.jpg");
+}
+.photo[data-photo-label*="banana boat"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/banana boat.jpg");
+}
+.photo[data-photo-label*="jetski"],
+.photo[data-photo-label*="kayak"],
+.photo[data-photo-label*="water ride"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/rides.jpg");
+}
+.photo[data-photo-label*="beach area"],
+.photo[data-photo-label*="relaxing by the shore"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/tambay.jpg");
+}
+.photo[data-photo-label*="mutya"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/mutya.jpg");
+}
+.photo[data-photo-label*="pageant"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/mutya1.jpg");
+}
+.photo[data-photo-label*="beachparty"] {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/beachparty.jpg");
+}
+
+body[data-page="information"] .information-map {
+  background-image: linear-gradient(0deg, #0009, transparent 55%), url("../../Images/Wavefront/4.jpg");
+}

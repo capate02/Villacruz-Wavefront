@@ -1,0 +1,51 @@
+.ico.red {
+    background: var(--red-bg);
+}
+
+.pill.rejected {
+    background: var(--red-bg);
+    color: #e04646;
+}
+
+.btn.danger {
+    background: var(--red);
+    border: 0;
+    color: #fff;
+}
+
+.btn.danger:hover {
+    background: #dc2626;
+}
+
+.dlg-btns {
+    gap: 10px;
+}
+
+table {
+    min-width: 980px;
+}
+
+td.reason {
+    white-space: nowrap;
+}
+
+.ri {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    background: #eef1f5;
+    color: #55607a;
+    font-size: 12px;
+}
+
+.methods .am {
+    min-width: 70px;
+    text-align: right;
+}
+
+.stat .num {
+    font-size: 24px;
+}

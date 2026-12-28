@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Admin </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="staff.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="staff">
+
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1><span>Staff Accounts</span><small>Manage staff users, roles, and account access.</small></h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div><span class="dd">⌄</span>
+            </div>
+            <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <div><b>Administrator</b><small>Administrator</small></div> ⌄
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <section class="card list">
+                <div class="lh">
+                    <h3>Staff Accounts List</h3>
+                    <div class="lt">
+                        <div class="search"><span>🔍</span><input id="search" type="search"
+                                placeholder="Search staff name, email, or role..." autocomplete="off"></div>
+                        <button type="button" class="btn ghost" id="filterBtn">⛉ &nbsp;Filter</button>
+                        <button type="button" class="btn solid" id="addBtn">＋ &nbsp;Add New Staff</button>
+                    </div>
+                </div>
+                <div class="frow" id="frow" hidden>
+                    <select id="roleFilter" aria-label="Role"></select>
+                    <select id="statusFilter" aria-label="Status">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                    <button type="button" class="btn ghost sm" id="clearBtn">Clear</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Staff ID</th>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th class="c">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <div class="table-foot"><small id="showing"></small>
+                    <div class="pager" id="pager"></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>Staff Roles and Permissions Overview</h3>
+                <div class="roles" id="roles"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+        <form class="dialog" id="form" novalidate>
+            <h3 id="fTitle">Add New Staff</h3>
+            <div class="fld"><label for="sName">Full Name <i>*</i></label><input id="sName" type="text"
+                    autocomplete="off"></div>
+            <div class="fld"><label for="sEmail">Email Address <i>*</i></label><input id="sEmail" type="email"
+                    placeholder="name@wvr.com" autocomplete="off"></div>
+            <div class="two-f">
+                <div class="fld"><label for="sRole">Role</label><select id="sRole"></select></div>
+                <div class="fld"><label for="sStatus">Status</label><select id="sStatus">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select></div>
+            </div>
+            <p class="hint">Department is set automatically from the role.</p>
+            <div class="dlg-btns"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button
+                    type="submit" class="btn solid">Save</button></div>
+        </form>
+    </div>
+
+    <div class="modal" id="vModal" hidden>
+        <div class="dialog">
+            <h3 id="vTitle">Staff Details</h3>
+            <dl class="kv" id="vBody"></dl>
+            <div class="dlg-btns"><button type="button" class="btn solid" id="vClose">Close</button></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="staff.js"></script>
+</body>
+
+</html>

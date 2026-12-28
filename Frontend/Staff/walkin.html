@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Staff </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="walkin.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="walkin">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-title="Walk-in Guests" data-sub="Register and manage walk-in guests.">
+        </header>
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <div class="wl">
+                <form class="card reg" id="form" novalidate>
+                    <h3>👤 &nbsp;Register New Walk-in Guest</h3>
+
+                    <h4>Guest Information</h4>
+                    <div class="fld"><label for="name">Guest Name <i>*</i></label><input id="name" type="text"
+                            placeholder="Enter full name" autocomplete="off"></div>
+                    <div class="two-f">
+                        <div class="fld"><label for="phone">Contact Number <i>*</i></label><input id="phone" type="tel"
+                                placeholder="09XX XXX XXXX"></div>
+                        <div class="fld"><label for="email">Email <em>(Optional)</em></label><input id="email"
+                                type="email" placeholder="Enter email address"></div>
+                    </div>
+                    <div class="two-f">
+                        <div class="fld"><label for="adults">Adults <i>*</i></label><select id="adults"></select></div>
+                        <div class="fld"><label for="children">Children</label><select id="children"></select></div>
+                    </div>
+
+                    <h4>Check-in &amp; Check-out</h4>
+                    <div class="fld"><label for="res">Resort <i>*</i></label><select id="res">
+                            <option value="">Select Resort</option>
+                            <option value="0">Wavefront Beach Resort</option>
+                            <option value="1">Villa Cruz Nature's Resort</option>
+                        </select></div>
+                    <div class="two-f">
+                        <div class="fld"><label for="inD">Check-in Date <i>*</i></label><input id="inD" type="date">
+                        </div>
+                        <div class="fld"><label for="outD">Check-out Date <i>*</i></label><input id="outD" type="date">
+                        </div>
+                    </div>
+
+                    <h4>Room / Cottage</h4>
+                    <div class="two-f">
+                        <div class="fld"><label for="type">Room / Cottage Type <i>*</i></label><select
+                                id="type"></select></div>
+                        <div class="fld"><label for="unit">Available Room / Cottage <i>*</i></label><select
+                                id="unit"></select></div>
+                    </div>
+                    <div class="fld rate"><label for="rate">Rate per night / day</label>
+                        <div class="pfx"><span>₱</span><input id="rate" type="text" value="0.00" readonly></div>
+                    </div>
+                    <div class="fld rate"><label for="total">Estimated stay total</label>
+                        <div class="pfx"><span>₱</span><input id="total" type="text" value="0.00" readonly></div>
+                    </div>
+
+                    <h4>Payment</h4>
+                    <div class="fld"><label for="pay">Payment Method <i>*</i></label>
+                        <select id="pay">
+                            <option value="pending">Not paid yet</option>
+                            <option value="cash">Cash</option>
+                            <option value="gcash">GCash</option>
+                            <option value="maya">Maya</option>
+                            <option value="bank_transfer">Bank Transfer</option>
+                            <option value="card">Credit / Debit Card</option>
+                        </select>
+                    </div>
+                    <div class="two-f">
+                        <div class="fld"><label for="amountPaid">Amount collected (PHP)</label><input id="amountPaid" type="number" min="0" step="0.01" value="0"></div>
+                        <div class="fld"><label for="referenceNumber">Payment reference</label><input id="referenceNumber" type="text" maxlength="100" placeholder="Optional"></div>
+                    </div>
+                    <p class="hint">A room is reserved for these dates. Collected payments are saved to the staff ledger.</p>
+
+                    <div class="two-f"><button type="reset" class="btn ghost" id="reset">⟲ &nbsp;Reset</button><button
+                            type="submit" class="btn solid">✔ &nbsp;Book Walk-in</button></div>
+                </form>
+
+                <section class="card flush">
+                    <div class="lh">
+                        <h3>Walk-in Bookings</h3>
+                        <div class="toolbar">
+                            <div class="search"><span>🔍</span><input id="q" type="search"
+                                    placeholder="Search guest name or contact..." autocomplete="off"></div>
+                            <select id="fSt" aria-label="Status">
+                                <option value="all">All Status</option>
+                                <option>Checked-in</option>
+                                <option>Pending Payment</option>
+                                <option>Pending</option>
+                                <option>Checked-out</option>
+                            </select>
+                            <button type="button" class="btn solid" id="newBtn">＋ &nbsp;New Walk-in</button>
+                        </div>
+                    </div>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Guest Details</th>
+                                    <th>Resort</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Guests</th>
+                                    <th>Room / Cottage</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th class="c">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="foot"><small id="showing"></small>
+                        <div class="pager" id="pager"></div><select class="per" id="per"></select>
+                    </div>
+                </section>
+            </div>
+
+            <div class="banner">
+                <span class="bi">ⓘ</span>
+                <div><b>Reminders</b>
+                    <ul>
+                        <li>• Always collect guest information accurately.</li>
+                        <li>• Confirm payment and issue official receipt.</li>
+                        <li>• Ensure room availability before check-in.</li>
+                    </ul>
+                </div>
+                <span class="deco">🔔📋</span>
+            </div>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="walkin.js"></script>
+</body>
+
+</html>

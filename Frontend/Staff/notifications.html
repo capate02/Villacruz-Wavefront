@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Staff </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="notifications.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="notifications">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="shell">
+        <header class="topbar" id="topbar" data-icon="🔔" data-title="Notifications"
+            data-sub="Stay updated with important alerts and activities."></header>
+        <main class="content">
+            <section class="stats" id="stats"></section>
+
+            <div class="toolbar">
+                <select id="fTy" aria-label="Type"></select>
+                <select id="fPr" aria-label="Priority">
+                    <option value="all">All Priority</option>
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                </select>
+                <span class="grow"></span>
+                <button type="button" class="btn ghost" id="markAll">✓ &nbsp;Mark all as read</button>
+                <button type="button" class="btn ghost" id="refresh">⟳ &nbsp;Refresh</button>
+            </div>
+
+            <div class="nl">
+                <section class="card flush">
+                    <ul class="list" id="list"></ul>
+                    <div class="foot"><small id="showing"></small>
+                        <div class="pager" id="pager"></div><select class="per" id="per"></select>
+                    </div>
+                </section>
+
+                <aside class="card detail" id="detail"></aside>
+            </div>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="common.js"></script>
+    <script src="notifications.js"></script>
+</body>
+
+</html>

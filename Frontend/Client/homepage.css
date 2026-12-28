@@ -1,0 +1,770 @@
+/* =========================================
+   BACKGROUND IMAGE 1: FULL HOMEPAGE
+========================================= */
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: Inter, system-ui, sans-serif;
+    background:
+        linear-gradient(rgba(0, 20, 12, 0.17),
+            rgba(0, 20, 12, 0.28)),
+        url("../Images/sunset.png") center center / cover fixed no-repeat;
+
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+
+/* =========================================
+   CUSTOMER HEADER
+   Navigation centered; account on right
+========================================= */
+
+.navbar {
+    width: min(1440px, calc(100% - 36px));
+    min-height: 46px;
+    margin: 8px auto 0;
+    padding: 5px 18px;
+
+    box-sizing: border-box;
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 13px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 26px;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 4px;
+    border: 0;
+    background: none;
+
+    color: #4b514d;
+    font-size: 11px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-link span {
+    font-size: 17px;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    color: #086438;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #086438;
+    border-radius: 5px;
+}
+
+
+/* Customer account stays at the right */
+
+.account {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.account-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    border: 0;
+    border-radius: 40px;
+    padding: 4px 8px;
+
+    background: #f5f6f4;
+    color: #25352d;
+    cursor: pointer;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    background: #dce9df;
+    color: #086438;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.account-text {
+    display: grid;
+    gap: 3px;
+    text-align: left;
+}
+
+.account-text small {
+    color: #6c756f;
+    font-size: 8px;
+}
+
+.account-text strong {
+    font-size: 9px;
+}
+
+.dropdown-arrow {
+    margin-left: 4px;
+}
+
+.account-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    display: none;
+    min-width: 145px;
+    padding: 6px;
+    border: 1px solid rgba(22, 54, 35, 0.1);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+.account-menu.show {
+    display: grid;
+}
+
+.account-menu button {
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #25352d;
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.account-menu button:hover {
+    background: #eef5ef;
+    color: #086438;
+}
+
+
+/* =========================================
+   HERO TEXT
+========================================= */
+
+main {
+    width: min(1200px, calc(100% - 40px));
+    margin: 0 auto;
+    flex: 1 0 auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 31px 0 22px;
+}
+
+.hero h1 {
+    color: #fff;
+    font-size: clamp(30px, 4.2vw, 36px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+}
+
+.hero-subtitle {
+    color: #fff;
+    font-size: clamp(13px, 1.8vw, 15px);
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    color: #fff;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 16px;
+}
+
+.ornament span {
+    height: 1px;
+    width: 30px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+
+/* =========================================
+   RESORT CARDS
+========================================= */
+
+.resort-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+
+    max-width: 444px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.resort-card {
+    overflow: hidden;
+    background: #fff;
+    border-radius: 13px;
+
+    box-shadow: 0 14px 35px rgba(22, 54, 35, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.resort-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 42px rgba(22, 54, 35, 0.25);
+}
+
+
+/* =========================================
+   BACKGROUND IMAGE 2: WAVEFRONT CARD
+========================================= */
+
+.resort-image {
+    height: 135px;
+    position: relative;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Background Image 2: Wavefront card */
+.wavefront-image {
+    background-image:
+        linear-gradient(0deg,
+            rgba(0, 35, 20, 0.12),
+            transparent 65%),
+        url("../Images/sunset.png");
+}
+
+
+/* =========================================
+   BACKGROUND IMAGE 3: VILLA CRUZ CARD
+========================================= */
+
+.villa-image {
+    background-image:
+        linear-gradient(0deg,
+            rgba(0, 35, 20, 0.12),
+            transparent 65%),
+        url("../Images/Villa Cruz BG.png");
+}
+
+.image-label {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+
+    padding: 7px 11px;
+    color: #fff;
+
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: none;
+}
+
+
+/* =========================================
+   ACTUAL RESORT LOGOS
+========================================= */
+
+.resort-content {
+    padding: 3px 9px 4px;
+    background: #fff;
+}
+
+.logo-container {
+    position: relative;
+    height: 34px;
+    min-height: 34px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto;
+}
+
+.resort-brand-logo {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+
+    width: 100%;
+    max-width: 180px;
+    height: 68px;
+
+    object-fit: contain;
+    object-position: center;
+
+    margin: 0 auto;
+    transform: translateX(-50%);
+}
+
+/* Use transparent PNG logos so the white card remains seamless. */
+.wavefront-logo,
+.villa-logo {
+    color: #086438;
+}
+
+
+/* =========================================
+   RESORT DESCRIPTIONS AND FEATURES
+========================================= */
+
+.resort-description {
+    color: #606961;
+    font-size: 8.5px;
+    line-height: 1.35;
+    margin: 0 0 4px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 4px;
+}
+
+.features div {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    border-right: 1px solid #edf0ed;
+}
+
+.features div:last-child {
+    border-right: 0;
+}
+
+.features span {
+    font-size: 15px;
+    line-height: 1;
+    color: #086438;
+}
+
+.villa .features span {
+    color: #946000;
+}
+
+.features small {
+    font-size: 8px;
+    line-height: 1.1;
+    color: #6c756f;
+}
+
+
+/* =========================================
+   RESORT BUTTONS
+========================================= */
+
+.enter-btn {
+    width: 100%;
+    box-sizing: border-box;
+
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 8px;
+
+    background: #086438;
+    color: #fff;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.enter-btn:hover {
+    background: #034628;
+}
+
+.villa .enter-btn {
+    background: #946000;
+}
+
+.villa .enter-btn:hover {
+    background: #704800;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 auto 24px;
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.benefits>div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.benefits>div>span {
+    color: #086438;
+    font-size: 20px;
+}
+
+.benefits p {
+    display: grid;
+    gap: 3px;
+}
+
+.benefits strong {
+    color: #25352d;
+    font-size: 11px;
+}
+
+.benefits small {
+    color: #6c756f;
+    font-size: 9px;
+}
+
+footer {
+    margin-top: auto;
+    padding: 10px 16px max(14px, env(safe-area-inset-bottom));
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+    flex: 0 0 auto;
+}
+
+footer p {
+    font-size: 11px;
+}
+
+footer small {
+    display: block;
+    margin-top: 4px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 10px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    place-items: center;
+    padding: 20px;
+    background: rgba(9, 29, 19, 0.58);
+}
+
+.modal-overlay.show {
+    display: grid;
+}
+
+.modal {
+    position: relative;
+    width: min(100%, 440px);
+    max-height: min(90vh, 640px);
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 28px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.modal::-webkit-scrollbar {
+    display: none;
+}
+
+.modal h2 {
+    margin: 0 36px 18px 0;
+    color: #17462e;
+    font-size: 22px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f4f1;
+    color: #25352d;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#modalContent p {
+    margin: 0 0 12px;
+    color: #4b514d;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.modal-action {
+    margin-top: 6px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #086438;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .navbar {
+        min-height: 46px;
+        padding: 5px 14px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .account {
+        right: 10px;
+    }
+
+    .account-btn {
+        gap: 5px;
+        padding: 3px 6px;
+    }
+
+    .account-text {
+        display: grid;
+    }
+
+    .resort-grid {
+        gap: 14px;
+    }
+
+    .resort-content {
+        padding: 3px 9px 4px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        width: calc(100% - 20px);
+        margin-top: 10px;
+        padding: 6px 8px;
+        border-radius: 12px;
+        min-height: 46px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-link {
+        gap: 3px;
+        font-size: 10px;
+        padding: 8px 2px;
+    }
+
+    .nav-link span {
+        font-size: 15px;
+    }
+
+    .account {
+        right: 5px;
+    }
+
+    .account-text {
+        display: none;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .dropdown-arrow {
+        display: none;
+    }
+
+    main {
+        width: calc(100% - 20px);
+    }
+
+    .hero {
+        padding-top: 26px;
+    }
+
+    .resort-grid {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+    }
+
+    .resort-image {
+        height: 155px;
+    }
+
+    .resort-brand-logo {
+        max-width: 180px;
+        height: 68px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 10px;
+        padding: 18px 12px;
+    }
+
+    .modal {
+        padding: 24px 20px;
+    }
+}
+/* Monochrome customer chooser header and controls */
+.navbar {
+  background: rgba(8, 8, 8, .97);
+  border: 1px solid #333;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, .24);
+}
+.nav-link, .account-text strong, .dropdown-arrow { color: #f5f5f5; }
+.nav-link.active, .nav-link:hover { color: #fff; }
+.nav-link.active::after { background: #fff; }
+.account-btn { background: #242424; color: #fff; }
+.avatar { background: #eee; color: #111; }
+.account-menu {
+  background: #171717;
+  border-color: #3b3b3b;
+}
+.account-menu button { color: #f5f5f5; }
+.account-menu button:hover { background: #303030; }
+.modal h2 { color: #111; }
+.modal-action { background: #171717; }
+.account-text small { color: #d0d0d0; }
+.features div { border-right-color: #e1e1e1; }
+.features span, .villa .features span, .benefits > div > span { color: #222; }
+.enter-btn, .villa .enter-btn { background: #171717; }
+.enter-btn:hover, .villa .enter-btn:hover { background: #363636; }
+.modal, dialog { scrollbar-width:none; -ms-overflow-style:none; }
+.modal::-webkit-scrollbar, dialog::-webkit-scrollbar { display:none; width:0; height:0; }
+
+/* Compact top navigation and floating benefits strip over the footer band */
+.navbar {
+  width: min(1440px, calc(100% - 40px));
+  min-height: 42px;
+  margin-top: 2px;
+  padding: 3px 16px;
+  top: 2px;
+  border-radius: 12px;
+}
+.nav-link { padding-top: 6px; padding-bottom: 6px; }
+.account-btn { padding: 3px 7px; }
+.avatar { width: 26px; height: 26px; font-size: 14px; }
+
+footer {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+  padding: 0 20px max(12px, env(safe-area-inset-bottom));
+  background: transparent;
+}
+footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -44px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+  background: linear-gradient(180deg, rgba(37, 57, 53, .84), rgba(20, 39, 35, .96));
+  pointer-events: none;
+}
+footer .benefits {
+  width: min(1200px, 100%);
+  margin: 0 auto 8px;
+  padding: 12px 16px;
+}
+.benefits p { margin: 0; }
+footer p { margin: 0; font-size: 10px; }
+footer small { margin-top: 3px; font-size: 9px; }
+
+@media (max-width: 900px) {
+  .navbar { min-height: 42px; }
+}
+@media (max-width: 600px) {
+  .navbar {
+    width: calc(100% - 20px);
+    min-height: 42px;
+    margin-top: 6px;
+    top: 6px;
+    padding: 4px 8px;
+  }
+  .avatar { width: 30px; height: 30px; font-size: 12px; }
+  footer { padding-left: 10px; padding-right: 10px; }
+  footer .benefits { padding: 10px 8px; }
+  footer::before { inset-block-start: -24px; }
+}

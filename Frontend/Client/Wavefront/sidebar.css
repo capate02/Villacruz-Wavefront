@@ -1,0 +1,43 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 245px;
+  padding: 13px 11px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  overflow: auto;
+  background: #080808;
+  border-right: 1px solid #292929;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sidebar::-webkit-scrollbar { display:none; }
+.brand { display:grid; place-items:center; min-height:128px; padding:4px 8px 12px; }
+.brand img { width:100%; max-width:195px; max-height:122px; object-fit:contain; border-radius:9px; filter:grayscale(1) brightness(1.35) contrast(1.15); }
+.brand-fallback { display:none; color:#fff; text-align:center; font-weight:800; }
+.nav { display:grid; gap:4px; }
+.nav a {
+  display:flex; align-items:center; gap:11px; min-height:37px; padding:8px 10px;
+  color:#f4f4f4; text-decoration:none; font-size:12px; font-weight:650; border-radius:8px;
+}
+.nav a:hover, .nav a.active { background:#303030; color:#fff; }
+.nav-icon { width:22px; text-align:center; font-size:16px; }
+.nav .logout-link { margin-top:3px; padding-top:11px; border-top:1px solid #333; }
+.rewards {
+  margin-top:auto; padding:12px; border:1px solid #333; border-radius:10px;
+  background:#171717; color:#f4f4f4;
+}
+.rewards strong { color:#fff; font-size:12px; }
+.rewards .muted { color:#c7c7c7; font-size:10px; }
+.reward-points { margin:6px 0; font-size:22px; font-weight:800; }
+.reward-track { height:7px; margin:8px 0; border-radius:9px; background:#444; overflow:hidden; }
+.reward-track i { display:block; height:100%; width:68%; background:#f2f2f2; border-radius:inherit; }
+.reward-button { display:block; padding:8px; border-radius:7px; background:#f2f2f2; color:#111; text-align:center; text-decoration:none; font-weight:800; font-size:11px; }
+.sidebar-motto { margin-top:8px; color:#e6e6e6; text-align:center; font:italic 19px Georgia,serif; }
+.modal, dialog, .modal-scroll { scrollbar-width:none; -ms-overflow-style:none; }
+.modal::-webkit-scrollbar, dialog::-webkit-scrollbar, .modal-scroll::-webkit-scrollbar { display:none; width:0; height:0; }
+@media (max-width:760px) {
+  .sidebar { width:270px; transform:translateX(-105%); transition:transform .25s; box-shadow:0 10px 30px #0007; }
+  .sidebar.open { transform:translateX(0); }
+}

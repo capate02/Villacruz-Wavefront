@@ -1,0 +1,76 @@
+.topbar h1 .tb {
+    margin-top: 8px;
+}
+
+.top-act {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+    align-items: start;
+}
+
+table {
+    min-width: 820px;
+}
+
+.gn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+    font-size: 12.5px;
+}
+
+.gn .ico {
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+}
+
+td.desc {
+    max-width: 230px;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.about h3 {
+    font-size: 13px;
+}
+
+.about p {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.donut {
+    width: 120px;
+    height: 120px;
+}
+
+.donut::after {
+    inset: 26px;
+}
+
+@media (max-width: 1200px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .side {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 760px) {
+    .side {
+        grid-template-columns: 1fr;
+    }
+}

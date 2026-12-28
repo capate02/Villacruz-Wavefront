@@ -1,0 +1,24 @@
+{
+  "name": "wavefront-villacruz-backend",
+  "version": "1.0.0",
+  "description": "Wavefront and Villa Cruz resort reservation API and web application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["resort", "reservations", "wavefront", "villa-cruz"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.8",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.1.7"
+  }
+}

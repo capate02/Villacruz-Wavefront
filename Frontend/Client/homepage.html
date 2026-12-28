@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wavefront & Villa Cruz | Choose Your Resort</title>
+    <link rel="icon" type="image/png" href="../Images/logo.png">
+    <link rel="stylesheet" href="homepage.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER: Customer navigation centered, account at the right -->
+    <header class="navbar">
+
+        <nav class="nav-links">
+            <a href="#home" class="nav-link active">
+                <span>⌂</span> Home
+            </a>
+
+            <button type="button" class="nav-link" id="profileBtn">
+                <span>♙</span> Profile
+            </button>
+
+            <button type="button" class="nav-link" id="helpBtn">
+                <span>?</span> Help
+            </button>
+        </nav>
+
+        <div class="account">
+            <button type="button" class="account-btn" id="accountBtn">
+                <span class="avatar">JD</span>
+
+                <span class="account-text">
+                    <small>Welcome,</small>
+                    <strong id="customerName">Customer</strong>
+                </span>
+
+                <span class="dropdown-arrow">⌄</span>
+            </button>
+
+            <div class="account-menu" id="accountMenu">
+                <button type="button" id="viewProfileBtn">My Profile</button>
+                <button type="button" id="signOutBtn">Sign Out</button>
+            </div>
+        </div>
+
+    </header>
+
+    <main id="home">
+
+        <section class="hero">
+
+            <h1>Choose Your Resort</h1>
+
+            <p class="hero-subtitle">
+                Two Resorts. One Unforgettable Experience.
+            </p>
+
+            <div class="ornament">
+                <span></span> ❧ <span></span>
+            </div>
+
+            <div class="resort-grid">
+
+                <!-- WAVEFRONT BEACH RESORT -->
+                <article class="resort-card wavefront">
+
+                    <!-- Background Image 2 -->
+                    <div class="resort-image wavefront-image" role="img" aria-label="Wavefront Beach Resort">
+                        <span class="image-label">BEACHFRONT ESCAPE</span>
+                    </div>
+
+                    <div class="resort-content">
+
+                        <!-- Actual Wavefront Logo -->
+                        <div class="logo-container">
+                            <img src="../Images/Wavefront.png" alt="Wavefront Beach Resort Logo"
+                                class="resort-brand-logo">
+                        </div>
+
+                        <p class="resort-description">
+                            Where the sea meets comfort and elegance.
+                        </p>
+
+                        <div class="features">
+                            <div>
+                                <span>▣</span>
+                                <small>Rooms</small>
+                            </div>
+
+                            <div>
+                                <span>≋</span>
+                                <small>Beach</small>
+                            </div>
+
+                            <div>
+                                <span>♨</span>
+                                <small>Dining</small>
+                            </div>
+
+                            <div>
+                                <span>▦</span>
+                                <small>Events</small>
+                            </div>
+                        </div>
+
+                        <button type="button" class="enter-btn" data-resort="wavefront">
+                            Enter Wavefront <span>→</span>
+                        </button>
+
+                    </div>
+                </article>
+
+
+                <!-- VILLA CRUZ NATURE'S RESORT -->
+                <article class="resort-card villa">
+
+                    <!-- Background Image 3 -->
+                    <div class="resort-image villa-image" role="img" aria-label="Villa Cruz Nature's Resort">
+                        <span class="image-label">NATURE RETREAT</span>
+                    </div>
+
+                    <div class="resort-content">
+
+                        <!-- Actual Villa Cruz Logo -->
+                        <div class="logo-container">
+                            <img src="../Images/Villa Cruz.png" alt="Villa Cruz Nature's Resort Logo"
+                                class="resort-brand-logo">
+                        </div>
+
+                        <p class="resort-description">
+                            Where nature brings peace and adventure.
+                        </p>
+
+                        <div class="features">
+                            <div>
+                                <span>♧</span>
+                                <small>Cottages</small>
+                            </div>
+
+                            <div>
+                                <span>♧</span>
+                                <small>Nature</small>
+                            </div>
+
+                            <div>
+                                <span>≋</span>
+                                <small>Pool</small>
+                            </div>
+
+                            <div>
+                                <span>▦</span>
+                                <small>Events</small>
+                            </div>
+                        </div>
+
+                        <button type="button" class="enter-btn" data-resort="villa-cruz">
+                            Enter Villa Cruz <span>→</span>
+                        </button>
+
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <section class="benefits" aria-label="Guest benefits">
+            <div>
+                <span>▦</span>
+                <p><strong>Easy Booking</strong><small>Book at your convenience.</small></p>
+            </div>
+            <div>
+                <span>♢</span>
+                <p><strong>Secure Reservations</strong><small>Your information matters.</small></p>
+            </div>
+            <div>
+                <span>☏</span>
+                <p><strong>Guest Assistance</strong><small>We're here to help.</small></p>
+            </div>
+            <div>
+                <span>♧</span>
+                <p><strong>Memorable Stays</strong><small>Make every visit count.</small></p>
+            </div>
+        </section>
+        <p>
+            © 2026 Wavefront Beach Resort & Villa Cruz Nature's Resort
+        </p>
+        <small>Two Resorts. One Unforgettable Experience.</small>
+    </footer>
+
+
+    <!-- PROFILE / HELP MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <section class="modal" role="dialog" aria-modal="true">
+
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+
+            <h2 id="modalTitle">Profile</h2>
+            <div id="modalContent"></div>
+
+        </section>
+    </div>
+
+    <script src="homepage.js"></script>
+
+</body>
+
+</html>

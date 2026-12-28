@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Wavefront & Villacruz | Admin </title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="calendar.css">
+    <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="../api-config.js"></script>
+</head>
+
+<body data-page="calendar">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <img src="../Images/logo.png" alt="Wavefront Beach Resort & Villacruz Nature's Resort">
+        </div>
+
+        <div class="user">
+            <div class="avatar">JD</div>
+            <div><b>Administrator</b><small>Administrator</small><em><i></i>Online</em></div>
+        </div>
+
+        <nav class="menu" id="menu">
+            <a href="dashboard.html" class="item" data-page="dashboard">
+                <span class="ic">🏠</span><span class="tx">Dashboard</span>
+            </a>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">📅</span><span class="tx">Reservations</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="reservations.html" class="sub-item" data-page="reservations"><i></i>All Reservations</a>
+                    <a href="reservation.html" class="sub-item" data-page="new-reservation"><i></i>New Reservation</a>
+                    <a href="calendar.html" class="sub-item" data-page="calendar"><i></i>Calendar View</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">🛏️</span><span class="tx">Rooms &amp; Cottages</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="rooms.html" class="sub-item" data-page="rooms"><i></i>All Rooms &amp; Cottages</a>
+                    <a href="room-add.html" class="sub-item" data-page="rooms-add"><i></i>Add Room / Cottage</a>
+                    <a href="rooms-categories.html" class="sub-item" data-page="rooms-categories"><i></i>Room Categories</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">💳</span><span class="tx">Payments</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="payments.html" class="sub-item" data-page="payments"><i></i>All Payments</a>
+                    <a href="payments-verify.html" class="sub-item" data-page="payments-verify"><i></i>Verify Payments</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="item toggle" aria-expanded="false">
+                    <span class="ic">👥</span><span class="tx">Customers</span><span class="chev">⌄</span>
+                </button>
+                <div class="submenu">
+                    <a href="customers.html" class="sub-item" data-page="customers"><i></i>All Customers</a>
+                    <a href="customer-add.html" class="sub-item" data-page="customers-add"><i></i>Add Customer</a>
+                </div>
+            </div>
+
+            <a href="staff.html" class="item" data-page="staff"><span class="ic">🧑‍💼</span><span class="tx">Staff Accounts</span></a>
+            <a href="reports.html" class="item" data-page="reports"><span class="ic">📊</span><span class="tx">Reports</span><span class="chev arrow">›</span></a>
+            <a href="settings.html" class="item" data-page="settings"><span class="ic">⚙️</span><span class="tx">System Settings</span></a>
+            <a href="audit.html" class="item" data-page="audit"><span class="ic">📋</span><span class="tx">Audit Logs</span></a>
+        </nav>
+
+        <a href="../login.html" class="logout"><span class="ic">⎋</span><span class="tx">Log Out</span></a>
+
+        <div class="promo">
+            <img src="../Images/sunset.png" alt="">
+            <b>Wavefront and Villacruz Resort</b>
+            <p>Delivering unforgettable experiences.</p>
+        </div>
+    </aside>
+
+    <div class="shell" id="shell">
+        <header class="topbar">
+            <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+            <h1>
+                <span>Online Reservation and Management System</span>
+                <small>Wavefront and Villacruz Resort</small>
+            </h1>
+            <div class="date-box">📅<div><b id="dDate"></b><small id="dDay"></small></div>
+            </div>
+            <button class="bell" aria-label="Notifications">🔔<span>8</span></button>
+            <div class="profile">
+                <div class="avatar sm">JD</div>
+                <div><b>Administrator</b><small>Administrator</small></div> ⌄
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="head">
+                <h2>Calendar View</h2>
+                <p>View all reservations on a calendar.</p>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="nav-group">
+                    <button class="sq" id="prev" aria-label="Previous">‹</button>
+                    <div class="period" id="period"></div>
+                    <button class="sq" id="next" aria-label="Next">›</button>
+                </div>
+                <button class="plain" id="today">Today</button>
+                <span class="grow"></span>
+                <label class="sel"><span>🏢</span><select id="unitFilter" aria-label="Filter by unit"></select></label>
+                <label class="sel"><span>📅</span>
+                    <select id="viewMode" aria-label="View mode">
+                        <option value="month">Month View</option>
+                        <option value="week">Week View</option>
+                    </select>
+                </label>
+                <button class="export" id="export">⭳ &nbsp;Export</button>
+            </div>
+
+            <div class="layout">
+                <!-- LEFT -->
+                <div class="left">
+                    <section class="cal card">
+                        <div class="dow" id="dow"></div>
+                        <div class="days" id="days"></div>
+                        <div class="foot-legend" id="footLegend"></div>
+                    </section>
+
+                    <section class="bottom">
+                        <div class="card mini">
+                            <div class="mt">
+                                <div class="ico green sm">📅</div>
+                                <h3>Today's Summary</h3>
+                            </div>
+                            <div class="stats2">
+                                <div><b id="sIn">0</b><small>Check-ins</small></div>
+                                <div><b id="sOut">0</b><small>Check-outs</small></div>
+                            </div>
+                        </div>
+                        <div class="card mini">
+                            <div class="mt">
+                                <div class="ico purple sm">◔</div>
+                                <h3>Occupancy Overview</h3>
+                            </div>
+                            <div class="stats2">
+                                <div><b>72.6%</b><small>Occupancy Rate</small></div>
+                                <div><b>119 / 164</b><small>Rooms/Cottages Occupied</small></div>
+                            </div>
+                        </div>
+                        <div class="card mini">
+                            <div class="mt">
+                                <div class="ico blue sm">⚙️</div>
+                                <h3>Quick Actions</h3>
+                            </div>
+                            <ul class="qlinks">
+                                <li><a href="reservation.html">+ New Reservation</a><span>›</span></li>
+                                <li><a href="#">Manage Rooms &amp; Cottages</a><span>›</span></li>
+                                <li><a href="#">View Reports</a><span>›</span></li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- RIGHT -->
+                <aside class="right">
+                    <section class="card">
+                        <h3>Reservation Legend</h3>
+                        <ul class="legend" id="legend"></ul>
+                    </section>
+
+                    <section class="card">
+                        <div class="rh">
+                            <h3>Upcoming Reservations</h3><a href="#">View All</a>
+                        </div>
+                        <ul class="upcoming" id="upcoming"></ul>
+                        <button class="outline" type="button">View All Reservations</button>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidebar.js"></script>
+    <script src="calendar.js"></script>
+</body>
+
+</html>
