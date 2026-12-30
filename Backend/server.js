@@ -136,7 +136,7 @@ async function serveFrontendFile(req, res, url) {
     }
 
     if (pathname.includes("\0")) return sendJson(res, 400, { message: "Invalid URL path." });
-    const relativePath = pathname === "/" ? "Client/homepage.html" : pathname.replace(/^\/+/, "");
+    const relativePath = pathname === "/" ? "login.html" : pathname.replace(/^\/+/, "");
     const filePath = path.resolve(frontendRoot, relativePath);
     const frontendPrefix = frontendRoot.endsWith(path.sep) ? frontendRoot : `${frontendRoot}${path.sep}`;
     if (filePath !== frontendRoot && !filePath.startsWith(frontendPrefix)) {
@@ -3683,7 +3683,7 @@ async function handleRequest(req, res) {
     const url = new URL(req.url, `http://${req.headers.host}`);
     const path = url.pathname;
     if (path === "/" && (req.method === "GET" || req.method === "HEAD")) {
-        res.writeHead(302, { Location: "/Client/homepage.html", "Cache-Control": "no-store" });
+        res.writeHead(302, { Location: "/login.html", "Cache-Control": "no-store" });
         return res.end();
     }
     if (req.method === "POST" && path === "/api/webhooks/paymongo" ) {
