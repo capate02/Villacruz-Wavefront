@@ -17,7 +17,7 @@ services:
       - key: DB_PASSWORD
         sync: false
       - key: DB_NAME
-        sync: false
+        value: wavefront_villacruz
       - key: DB_CONNECTION_LIMIT
         value: "10"
       - key: DB_SSL
