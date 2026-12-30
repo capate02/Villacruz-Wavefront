@@ -16,6 +16,21 @@ const { getVillaCruzSection } = require("./villa-cruz-customer");
 const publicContentCatalog = require("./resort-content-catalog");
 
 const PORT = Number(process.env.PORT || 5000);
+const latestReservationPayments = `(
+    SELECT candidate_payment.*
+    FROM payments candidate_payment
+    LEFT JOIN payments newer_payment
+      ON newer_payment.reservation_id = candidate_payment.reservation_id
+     AND (
+          (newer_payment.submitted_at IS NOT NULL AND candidate_payment.submitted_at IS NULL)
+          OR newer_payment.submitted_at > candidate_payment.submitted_at
+          OR (
+              newer_payment.submitted_at <=> candidate_payment.submitted_at
+              AND newer_payment.payment_id > candidate_payment.payment_id
+          )
+     )
+    WHERE newer_payment.payment_id IS NULL
+)`;
 const frontendRoot = path.resolve(__dirname, "..", "Frontend");
 const verificationResendCooldowns = new Map();
 const VERIFICATION_RESEND_COOLDOWN_MS = 30_000;
@@ -515,11 +530,7 @@ async function expireStalePayMongoReservations() {
         `SELECT reservation.reservation_id, reservation.reservation_code,
                 payment.payment_id, payment.reference_number AS session_id
          FROM reservations reservation
-         INNER JOIN payments payment ON payment.payment_id = (
-             SELECT latest.payment_id FROM payments latest
-             WHERE latest.reservation_id = reservation.reservation_id
-             ORDER BY latest.submitted_at DESC, latest.payment_id DESC LIMIT 1
-         )
+         INNER JOIN ${latestReservationPayments} payment ON payment.reservation_id = reservation.reservation_id
          WHERE reservation.status = 'pending_payment'
            AND reservation.hold_expires_at <= NOW()
            AND payment.payment_method = 'gcash' AND payment.status = 'pending'
@@ -1424,11 +1435,7 @@ async function getMyReservations(user) {
          INNER JOIN rooms room ON room.room_id = reservation.room_id
          INNER JOIN room_types room_type ON room_type.room_type_id = room.room_type_id
          INNER JOIN resorts resort ON resort.resort_id = room_type.resort_id
-         LEFT JOIN payments payment ON payment.payment_id = (
-             SELECT latest.payment_id FROM payments latest
-             WHERE latest.reservation_id = reservation.reservation_id
-             ORDER BY latest.submitted_at DESC, latest.payment_id DESC LIMIT 1
-         )
+         LEFT JOIN ${latestReservationPayments} payment ON payment.reservation_id = reservation.reservation_id
          WHERE reservation.user_id = ?
          ORDER BY reservation.created_at DESC`,
         [user.userId]
@@ -1471,11 +1478,7 @@ async function getPendingPaymentReservations() {
          INNER JOIN rooms room ON room.room_id = reservation.room_id
          INNER JOIN room_types room_type ON room_type.room_type_id = room.room_type_id
          INNER JOIN resorts resort ON resort.resort_id = room_type.resort_id
-         INNER JOIN payments payment ON payment.payment_id = (
-             SELECT latest.payment_id FROM payments latest
-             WHERE latest.reservation_id = reservation.reservation_id
-             ORDER BY latest.submitted_at DESC, latest.payment_id DESC LIMIT 1
-         )
+         INNER JOIN ${latestReservationPayments} payment ON payment.reservation_id = reservation.reservation_id
          WHERE reservation.status = 'pending_verification'
            AND payment.status = 'pending'
          ORDER BY payment.submitted_at ASC`
@@ -2027,11 +2030,7 @@ async function getStaffReservations() {
          INNER JOIN rooms room ON room.room_id = reservation.room_id
          INNER JOIN room_types room_type ON room_type.room_type_id = room.room_type_id
          INNER JOIN resorts resort ON resort.resort_id = room_type.resort_id
-         LEFT JOIN payments payment ON payment.payment_id = (
-             SELECT latest.payment_id FROM payments latest
-             WHERE latest.reservation_id = reservation.reservation_id
-             ORDER BY latest.submitted_at DESC, latest.payment_id DESC LIMIT 1
-         )
+         LEFT JOIN ${latestReservationPayments} payment ON payment.reservation_id = reservation.reservation_id
          ORDER BY reservation.created_at DESC`
     );
     return {
@@ -2583,10 +2582,7 @@ async function getStaffNotifications(user) {
          INNER JOIN rooms room ON room.room_id = reservation.room_id
          INNER JOIN room_types room_type ON room_type.room_type_id = room.room_type_id
          INNER JOIN resorts resort ON resort.resort_id = room_type.resort_id
-         LEFT JOIN payments payment ON payment.payment_id = (
-             SELECT latest.payment_id FROM payments latest WHERE latest.reservation_id = reservation.reservation_id
-             ORDER BY latest.submitted_at DESC, latest.payment_id DESC LIMIT 1
-         )
+         LEFT JOIN ${latestReservationPayments} payment ON payment.reservation_id = reservation.reservation_id
          ORDER BY reservation.created_at DESC LIMIT 60`
     );
     const [walkins] = await db.execute(
@@ -3193,11 +3189,7 @@ async function cancelMyReservation(user, reservationId) {
                     payment.payment_id, payment.payment_method, payment.reference_number,
                     payment.status AS payment_status
              FROM reservations reservation
-             LEFT JOIN payments payment ON payment.payment_id = (
-                 SELECT latest.payment_id FROM payments latest
-                 WHERE latest.reservation_id = reservation.reservation_id
-                 ORDER BY latest.submitted_at DESC, latest.payment_id DESC LIMIT 1
-             )
+             LEFT JOIN ${latestReservationPayments} payment ON payment.reservation_id = reservation.reservation_id
              WHERE reservation.reservation_id = ? AND reservation.user_id = ?
              LIMIT 1 FOR UPDATE`,
             [reservationId, user.userId]
