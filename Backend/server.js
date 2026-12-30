@@ -294,7 +294,7 @@ async function payMongoRequest(method, endpoint, payload) {
 async function createPayMongoCheckout(req, reservation, roomName, userId, resortCode) {
     const baseUrl = getFrontendBaseUrl(req);
     const clientFolder = resortCode === "wavefront" ? "Wavefront" : "Villacruz";
-    const returnUrl = new URL("/Frontend/Client/" + clientFolder + "/reservations.html", baseUrl);
+    const returnUrl = new URL("/Client/" + clientFolder + "/reservations.html", baseUrl);
     const successUrl = new URL(returnUrl);
     successUrl.searchParams.set("payment", "returned");
     successUrl.searchParams.set("reference", reservation.reservationCode);

@@ -25,7 +25,8 @@ The root `render.yaml` describes a single Node web service. It serves the browse
 3. Provision the application database and load its schema before using the app. **This repository currently does not include a base database schema or migration file**, and the existing local database could not be reached while preparing this deployment. Do not use a data dump containing customer records as a substitute for a schema export.
 4. Configure working SMTP credentials before customer registration; production registration intentionally fails without email delivery configured.
 5. Set `ADMIN_SIGNUP_CODE` and `STAFF_SIGNUP_CODE` to private random strings at least 32 characters long. The short local code `223173` does not meet the backend’s access-code requirement. Keep these values private and enter them only on the signup page when provisioning accounts.
-6. To enable PayMongo checkout, set `PAYMONGO_SECRET_KEY` and `PAYMONGO_WEBHOOK_SECRET` in the host environment and register `https://YOUR-APP.onrender.com/api/webhooks/paymongo` as the webhook endpoint in PayMongo.
+6. The Render Blueprint prompts for `PAYMONGO_SECRET_KEY` and `PAYMONGO_WEBHOOK_SECRET`. Enter both in Render’s private environment settings using the same PayMongo mode (test or live). For local development, put them in `Backend/.env`; never place them in `.env.example` or browser code.
+7. Register `https://YOUR-APP.onrender.com/api/webhooks/paymongo` in PayMongo and subscribe to the `checkout_session.payment.paid` event. Payment confirmation depends on this signed webhook.
 
 If the frontend is hosted separately, add `<meta name="wavefront-api-base" content="https://YOUR-API-HOST/api">` in each page’s `<head>` or update the shared API configuration, then allow that frontend origin with `ALLOWED_ORIGINS` on the backend.
 
