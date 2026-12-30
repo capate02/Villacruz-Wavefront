@@ -26,7 +26,7 @@ body {
     flex-direction: column;
     font-family: 'Inter', system-ui, sans-serif;
     color: var(--text);
-    background: #2a8fb5 url('Images/background.png') center / cover no-repeat fixed;
+    background: #2a8fb5 url('Images/background.jpg') center / cover no-repeat fixed;
 }
 
 h1,
@@ -373,7 +373,7 @@ a:hover {
     min-width: 0;
     flex-direction: column;
     justify-content: space-between;
-    background: #4a9bd0 url('Images/background.png') center / cover no-repeat;
+    background: #4a9bd0 url('Images/background.jpg') center / cover no-repeat;
 }
 
 .hero-top {

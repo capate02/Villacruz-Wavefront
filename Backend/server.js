@@ -167,10 +167,16 @@ async function serveFrontendFile(req, res, url) {
         ".woff2": "font/woff2"
     };
     const extension = path.extname(filePath).toLowerCase();
+    const staticAssetExtensions = [".gif", ".ico", ".jpeg", ".jpg", ".png", ".svg", ".webp", ".woff", ".woff2"];
+    const cacheControl = staticAssetExtensions.includes(extension)
+        ? "public, max-age=604800, stale-while-revalidate=86400"
+        : [".css", ".js"].includes(extension)
+            ? "public, max-age=300, stale-while-revalidate=86400"
+            : "no-cache";
     res.writeHead(200, {
         "Content-Type": contentTypes[extension] || "application/octet-stream",
         "Content-Length": fileStats.size,
-        "Cache-Control": "no-cache",
+        "Cache-Control": cacheControl,
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "X-Frame-Options": "SAMEORIGIN"

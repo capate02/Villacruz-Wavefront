@@ -93,7 +93,7 @@ a { color: inherit; }
   position: relative;
   background:
     linear-gradient(90deg, rgba(0, 15, 8, .92) 0%, rgba(0, 17, 9, .65) 36%, rgba(0, 0, 0, .04) 100%),
-    url("../../Images/background.png") center 54% / cover;
+    url("../../Images/background.jpg") center 54% / cover;
   box-shadow: var(--shadow);
 }
 .hero-copy { max-width: 570px; position: relative; z-index: 1; }
@@ -175,7 +175,7 @@ a { color: inherit; }
   border-radius: 8px;
   background-image:
     linear-gradient(0deg, #0009, transparent 55%),
-    url("../../Images/background.png");
+    url("../../Images/background.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -253,7 +253,7 @@ a { color: inherit; }
 .amenities-layout { grid-template-columns:minmax(0,1fr) 255px; }
 .amenities-layout .item-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
-.gallery-tile { min-height:165px; position:relative; overflow:hidden; border-radius:9px; cursor:pointer; background-size:cover; background-image:linear-gradient(0deg,#000a,transparent 55%),url("../../Images/background.png"); }
+.gallery-tile { min-height:165px; position:relative; overflow:hidden; border-radius:9px; cursor:pointer; background-size:cover; background-image:linear-gradient(0deg,#000a,transparent 55%),url("../../Images/background.jpg"); }
 .gallery-tile span { position:absolute; left:10px; bottom:9px; color:#fff; font-weight:700; font-size:12px; }
 .info-layout { grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr); }
 .info-tabs { display:grid; grid-template-columns:repeat(6,1fr); gap:7px; margin-bottom:11px; }

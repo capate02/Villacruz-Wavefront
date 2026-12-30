@@ -12,7 +12,7 @@ body {
     background:
         linear-gradient(rgba(0, 20, 12, 0.17),
             rgba(0, 20, 12, 0.28)),
-        url("../Images/sunset.png") center center / cover fixed no-repeat;
+        url("../Images/sunset.jpg") center center / cover fixed no-repeat;
 
     overflow-y: auto;
     scrollbar-width: none;
@@ -283,7 +283,7 @@ main {
         linear-gradient(0deg,
             rgba(0, 35, 20, 0.12),
             transparent 65%),
-        url("../Images/sunset.png");
+        url("../Images/sunset.jpg");
 }
 
 
@@ -296,7 +296,7 @@ main {
         linear-gradient(0deg,
             rgba(0, 35, 20, 0.12),
             transparent 65%),
-        url("../Images/Villa Cruz BG.png");
+        url("../Images/Villa Cruz BG.jpg");
 }
 
 .image-label {

@@ -98,7 +98,7 @@ select{
     min-height: 185px;
     display: flex;
     align-items: center;
-    background: linear-gradient(90deg, #003d24e8 0%, #04492cbd 38%, #052f1b26 100%), url('../../Images/Villa Cruz BG.png') center 48%/cover;
+    background: linear-gradient(90deg, #003d24e8 0%, #04492cbd 38%, #052f1b26 100%), url('../../Images/Villa Cruz BG.jpg') center 48%/cover;
     box-shadow: var(--shadow);
     position: relative;
     overflow: hidden;
