@@ -3682,6 +3682,10 @@ async function createResortReview(resortCode, user, body) {
 async function handleRequest(req, res) {
     const url = new URL(req.url, `http://${req.headers.host}`);
     const path = url.pathname;
+    if (path === "/" && (req.method === "GET" || req.method === "HEAD")) {
+        res.writeHead(302, { Location: "/Client/homepage.html", "Cache-Control": "no-store" });
+        return res.end();
+    }
     if (req.method === "POST" && path === "/api/webhooks/paymongo" ) {
         return handlePayMongoWebhook(req, res);
     }
